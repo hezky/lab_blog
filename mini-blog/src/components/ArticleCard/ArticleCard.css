@@ -1,0 +1,123 @@
+/* src/components/ArticleCard/ArticleCard.css */
+/* Article card component styles using BEM methodology */
+/* Responsive card design with hover effects */
+
+.article-card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.article-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.article-card__link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  text-decoration: none;
+  color: inherit;
+}
+
+.article-card__content {
+  padding: var(--spacing-lg);
+  flex-grow: 1;
+}
+
+.article-card__title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-sm);
+  line-height: 1.3;
+  transition: color 0.2s ease;
+}
+
+.article-card:hover .article-card__title {
+  color: var(--color-accent-orange);
+}
+
+.article-card__date {
+  display: inline-block;
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-md);
+  font-weight: 400;
+}
+
+.article-card__excerpt {
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  margin-bottom: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.article-card__footer {
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-neutral-light);
+}
+
+.article-card__read-more {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-accent-orange);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: letter-spacing 0.2s ease;
+}
+
+.article-card:hover .article-card__read-more {
+  letter-spacing: 1px;
+}
+
+/* Featured article modifier */
+.article-card--featured {
+  border: 2px solid var(--color-accent-orange);
+  position: relative;
+}
+
+.article-card--featured::before {
+  content: 'Doporučeno';
+  position: absolute;
+  top: var(--spacing-sm);
+  right: var(--spacing-sm);
+  background-color: var(--color-accent-orange);
+  color: var(--color-white);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Mobile styles */
+@media (max-width: 767px) {
+  .article-card__content {
+    padding: var(--spacing-md);
+  }
+  
+  .article-card__footer {
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+  
+  .article-card__title {
+    font-size: 1.1rem;
+  }
+  
+  .article-card__excerpt {
+    -webkit-line-clamp: 2;
+  }
+}

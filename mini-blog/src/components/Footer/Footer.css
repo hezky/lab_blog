@@ -1,0 +1,68 @@
+/* src/components/Footer/Footer.css */
+/* Footer component styles using BEM methodology */
+/* Simple footer with centered content */
+
+.footer {
+  background-color: var(--color-primary-dark);
+  color: var(--color-white);
+  margin-top: auto;
+  padding: var(--spacing-xl) 0;
+  border-top: 2px solid var(--color-accent-orange);
+}
+
+.footer__content {
+  text-align: center;
+}
+
+.footer__info {
+  margin-bottom: var(--spacing-lg);
+}
+
+.footer__title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-white);
+  margin-bottom: var(--spacing-sm);
+  letter-spacing: -0.5px;
+}
+
+.footer__description {
+  font-size: var(--font-size-base);
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 0;
+}
+
+.footer__copyright {
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer__copyright-text {
+  font-size: var(--font-size-small);
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0;
+}
+
+.footer__secret-trigger {
+  opacity: 0.1;
+  transition: opacity 0.2s ease;
+}
+
+.footer__secret-trigger:hover {
+  opacity: 0.3;
+}
+
+/* Mobile styles */
+@media (max-width: 767px) {
+  .footer {
+    padding: var(--spacing-lg) 0;
+  }
+  
+  .footer__title {
+    font-size: 1.25rem;
+  }
+  
+  .footer__description {
+    font-size: var(--font-size-small);
+  }
+}

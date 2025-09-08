@@ -1,0 +1,19 @@
+// src/styles/app.less
+// Application-specific styles
+// Does NOT override base or layout styles
+
+@import './variables.less';
+
+.app-layout {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  background-color: @color-primary;
+}
+
+.column-placeholder {
+  width: @column-closed-width;
+  flex-shrink: 0;
+  background: transparent;
+}

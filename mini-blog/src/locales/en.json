@@ -1,0 +1,26 @@
+{
+  "app.title": "Mini Blog",
+  "app.subtitle": "A place to share thoughts",
+  "app.description": "Welcome to our blog where we share ideas, knowledge, and experiences from the world of web development.",
+  
+  "nav.articles": "Articles",
+  "nav.home": "Home",
+  
+  "home.latestArticles": "Latest Articles",
+  "home.loading": "Loading...",
+  
+  "article.readMore": "Read more",
+  "article.backToList": "← Back to articles",
+  "article.notFound": "Article not found",
+  "article.featured": "Featured",
+  
+  "footer.copyright": "© {year} Mini Blog. All rights reserved.",
+  "footer.description": "Modern blog for sharing thoughts and experiences",
+  
+  "error.loadFailed": "Failed to load article",
+  "error.noArticles": "No articles available",
+  "error.tryAgain": "Try again",
+  
+  "language.switchTo": "Switch to Czech",
+  "language.current": "EN"
+}

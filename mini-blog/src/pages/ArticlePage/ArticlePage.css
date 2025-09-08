@@ -1,0 +1,15 @@
+/* src/pages/ArticlePage/ArticlePage.css */
+/* Article page wrapper styles */
+/* Minimal styles as most styling is in ArticleView component */
+
+.article-page {
+  min-height: calc(100vh - 80px); /* Subtract header height */
+  padding: var(--spacing-xl) 0;
+}
+
+/* Mobile styles */
+@media (max-width: 767px) {
+  .article-page {
+    padding: var(--spacing-md) 0;
+  }
+}

@@ -1,0 +1,124 @@
+// src/components/MenuView.less
+// Styles for fixed menu component with simple icon buttons
+// Does NOT contain global styles or column styles
+
+@import '../styles/variables.less';
+
+.menu-view {
+  width: @column-closed-width;
+  background: @color-secondary;
+  border-right: @border-default;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 60px;
+    border-bottom: @border-default;
+    background: @color-secondary-dark;
+  }
+
+  &__eye-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: @color-text-muted;
+    transition: color @transition-fast;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+
+    .icon {
+      width: 20px;
+      height: 20px;
+      transition: color @transition-fast;
+    }
+
+    &:hover {
+      color: @color-text-primary;
+    }
+
+    &--active {
+      color: @color-accent;
+    }
+  }
+
+  &__items {
+    display: flex;
+    flex-direction: column;
+    padding: 0.5rem 0;
+    gap: 0.5rem;
+    flex: 1;
+  }
+  
+  &__item {
+    width: @column-closed-width;
+    height: @column-closed-width;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: @color-text-muted;
+    transition: color @transition-fast;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+
+    .icon {
+      width: 18px;
+      height: 18px;
+      transition: color @transition-fast;
+    }
+
+    &:hover {
+      color: @color-text-primary;
+    }
+
+    &--active {
+      color: @color-accent;
+    }
+  }
+
+  &__language {
+    display: flex;
+    flex-direction: column;
+    padding: 0.5rem 0;
+    gap: 0.5rem;
+    border-top: @border-default;
+    background: @color-secondary-dark;
+    margin-top: 1rem;
+  }
+
+  &__language-button {
+    width: @column-closed-width;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: all @transition-fast;
+    border-radius: 4px;
+    margin: 0;
+    padding: 0;
+
+    .flag-icon {
+      transition: all @transition-fast;
+      border-radius: 2px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+      display: block;
+      pointer-events: none;
+    }
+
+    &:hover {
+      .flag-icon {
+        transform: scale(1.1);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+      }
+    }
+  }
+}

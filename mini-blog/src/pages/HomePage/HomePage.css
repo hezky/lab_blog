@@ -1,0 +1,139 @@
+/* src/pages/HomePage/HomePage.css */
+/* Home page styles using BEM methodology */
+/* Hero section with decorative SVG and article list */
+
+.home-page {
+  min-height: 100vh;
+}
+
+/* Hero section */
+.home-page__hero {
+  background-color: var(--color-neutral-light);
+  padding: var(--spacing-xxl) 0;
+  text-align: center;
+  position: relative;
+}
+
+.home-page__hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    var(--color-accent-orange) 50%, 
+    transparent 100%);
+}
+
+.home-page__title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-md);
+  letter-spacing: -1px;
+  line-height: 1.2;
+}
+
+.home-page__subtitle {
+  font-size: 1.125rem;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-xl);
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.6;
+}
+
+.home-page__decoration {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: var(--spacing-xl);
+}
+
+.home-page__svg {
+  width: 100%;
+  height: auto;
+  max-width: 400px;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.1));
+}
+
+/* Articles section */
+.home-page__articles {
+  padding: var(--spacing-xxl) 0;
+}
+
+.home-page__section-title {
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+
+.home-page__section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background-color: var(--color-accent-orange);
+  border-radius: 2px;
+}
+
+/* Mobile styles */
+@media (max-width: 767px) {
+  .home-page__hero {
+    padding: var(--spacing-xl) 0;
+  }
+  
+  .home-page__title {
+    font-size: 2rem;
+  }
+  
+  .home-page__subtitle {
+    font-size: var(--font-size-base);
+    padding: 0 var(--spacing-md);
+  }
+  
+  .home-page__svg {
+    max-width: 300px;
+  }
+  
+  .home-page__articles {
+    padding: var(--spacing-xl) 0;
+  }
+  
+  .home-page__section-title {
+    font-size: 1.5rem;
+  }
+}
+
+/* Tablet and larger */
+@media (min-width: 768px) {
+  .home-page__hero {
+    padding: calc(var(--spacing-xxl) * 1.5) 0;
+  }
+  
+  .home-page__title {
+    font-size: 3rem;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .home-page__title {
+    font-size: 3.5rem;
+  }
+  
+  .home-page__subtitle {
+    font-size: 1.25rem;
+  }
+}

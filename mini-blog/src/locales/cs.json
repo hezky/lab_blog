@@ -1,0 +1,26 @@
+{
+  "app.title": "Mini Blog",
+  "app.subtitle": "Místo pro sdílení myšlenek",
+  "app.description": "Vítejte na našem blogu, kde sdílíme nápady, znalosti a zkušenosti ze světa webového vývoje.",
+  
+  "nav.articles": "Články",
+  "nav.home": "Domů",
+  
+  "home.latestArticles": "Nejnovější články",
+  "home.loading": "Načítání...",
+  
+  "article.readMore": "Číst více",
+  "article.backToList": "← Zpět na seznam článků",
+  "article.notFound": "Článek nenalezen",
+  "article.featured": "Doporučeno",
+  
+  "footer.copyright": "© {year} Mini Blog. Všechna práva vyhrazena.",
+  "footer.description": "Moderní blog pro sdílení myšlenek a zkušeností",
+  
+  "error.loadFailed": "Nepodařilo se načíst článek",
+  "error.noArticles": "Žádné články k dispozici",
+  "error.tryAgain": "Zkusit znovu",
+  
+  "language.switchTo": "Přepnout do angličtiny",
+  "language.current": "CZ"
+}

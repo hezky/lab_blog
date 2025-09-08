@@ -1,0 +1,233 @@
+/* src/styles/prism-themes.css */
+/* Custom Prism.js themes for different app themes */
+
+/* Base Prism styles */
+code[class*="language-"],
+pre[class*="language-"] {
+  font-family: 'Courier New', Consolas, Monaco, monospace;
+  font-size: 0.9em;
+  line-height: 1.5;
+  tab-size: 2;
+  hyphens: none;
+}
+
+pre[class*="language-"] {
+  padding: 1rem;
+  margin: 1rem 0;
+  overflow: auto;
+  border-radius: 6px;
+}
+
+/* Modern Theme (Default) */
+body.theme-modern .token.comment,
+body.theme-modern .token.prolog,
+body.theme-modern .token.doctype,
+body.theme-modern .token.cdata {
+  color: #708090;
+}
+
+body.theme-modern .token.punctuation {
+  color: #999;
+}
+
+body.theme-modern .token.property,
+body.theme-modern .token.tag,
+body.theme-modern .token.boolean,
+body.theme-modern .token.number,
+body.theme-modern .token.constant,
+body.theme-modern .token.symbol {
+  color: #FF6B35;
+}
+
+body.theme-modern .token.selector,
+body.theme-modern .token.attr-name,
+body.theme-modern .token.string,
+body.theme-modern .token.char,
+body.theme-modern .token.builtin {
+  color: #2C3E50;
+}
+
+body.theme-modern .token.operator,
+body.theme-modern .token.entity,
+body.theme-modern .token.url,
+body.theme-modern .language-css .token.string {
+  color: #a67f59;
+}
+
+body.theme-modern .token.atrule,
+body.theme-modern .token.attr-value,
+body.theme-modern .token.keyword {
+  color: #07a;
+}
+
+body.theme-modern .token.function {
+  color: #DD4A68;
+}
+
+body.theme-modern .token.regex,
+body.theme-modern .token.important,
+body.theme-modern .token.variable {
+  color: #e90;
+}
+
+/* Dark Theme */
+body.theme-dark .token.comment,
+body.theme-dark .token.prolog,
+body.theme-dark .token.doctype,
+body.theme-dark .token.cdata {
+  color: #6a9955;
+}
+
+body.theme-dark .token.punctuation {
+  color: #d4d4d4;
+}
+
+body.theme-dark .token.property,
+body.theme-dark .token.tag,
+body.theme-dark .token.boolean,
+body.theme-dark .token.number,
+body.theme-dark .token.constant,
+body.theme-dark .token.symbol {
+  color: #b5cea8;
+}
+
+body.theme-dark .token.selector,
+body.theme-dark .token.attr-name,
+body.theme-dark .token.string,
+body.theme-dark .token.char,
+body.theme-dark .token.builtin {
+  color: #ce9178;
+}
+
+body.theme-dark .token.operator,
+body.theme-dark .token.entity,
+body.theme-dark .token.url,
+body.theme-dark .language-css .token.string {
+  color: #d4d4d4;
+}
+
+body.theme-dark .token.atrule,
+body.theme-dark .token.attr-value,
+body.theme-dark .token.keyword {
+  color: #569cd6;
+}
+
+body.theme-dark .token.function {
+  color: #dcdcaa;
+}
+
+body.theme-dark .token.regex,
+body.theme-dark .token.important,
+body.theme-dark .token.variable {
+  color: #d16969;
+}
+
+body.theme-dark .token.class-name {
+  color: #4ec9b0;
+}
+
+/* Neon Theme */
+body.theme-gradient .token.comment,
+body.theme-gradient .token.prolog,
+body.theme-gradient .token.doctype,
+body.theme-gradient .token.cdata {
+  color: #64748b;
+  font-style: italic;
+}
+
+body.theme-gradient .token.punctuation {
+  color: #94a3b8;
+}
+
+body.theme-gradient .token.property,
+body.theme-gradient .token.tag,
+body.theme-gradient .token.boolean,
+body.theme-gradient .token.number,
+body.theme-gradient .token.constant,
+body.theme-gradient .token.symbol {
+  color: #00D9FF;
+  text-shadow: 0 0 2px rgba(0, 217, 255, 0.5);
+}
+
+body.theme-gradient .token.selector,
+body.theme-gradient .token.attr-name,
+body.theme-gradient .token.string,
+body.theme-gradient .token.char,
+body.theme-gradient .token.builtin {
+  color: #00ff88;
+  text-shadow: 0 0 2px rgba(0, 255, 136, 0.5);
+}
+
+body.theme-gradient .token.operator,
+body.theme-gradient .token.entity,
+body.theme-gradient .token.url,
+body.theme-gradient .language-css .token.string {
+  color: #e2e8f0;
+}
+
+body.theme-gradient .token.atrule,
+body.theme-gradient .token.attr-value,
+body.theme-gradient .token.keyword {
+  color: #ff00ff;
+  text-shadow: 0 0 2px rgba(255, 0, 255, 0.5);
+}
+
+body.theme-gradient .token.function {
+  color: #ffff00;
+  text-shadow: 0 0 2px rgba(255, 255, 0, 0.5);
+}
+
+body.theme-gradient .token.regex,
+body.theme-gradient .token.important,
+body.theme-gradient .token.variable {
+  color: #ff6b6b;
+  text-shadow: 0 0 2px rgba(255, 107, 107, 0.5);
+}
+
+body.theme-gradient .token.class-name {
+  color: #a78bfa;
+  text-shadow: 0 0 2px rgba(167, 139, 250, 0.5);
+}
+
+/* Selection styles */
+body.theme-modern pre[class*="language-"]::-moz-selection,
+body.theme-modern pre[class*="language-"] ::-moz-selection,
+body.theme-modern code[class*="language-"]::-moz-selection,
+body.theme-modern code[class*="language-"] ::-moz-selection {
+  background: rgba(255, 107, 53, 0.2);
+}
+
+body.theme-modern pre[class*="language-"]::selection,
+body.theme-modern pre[class*="language-"] ::selection,
+body.theme-modern code[class*="language-"]::selection,
+body.theme-modern code[class*="language-"] ::selection {
+  background: rgba(255, 107, 53, 0.2);
+}
+
+body.theme-dark pre[class*="language-"]::-moz-selection,
+body.theme-dark pre[class*="language-"] ::-moz-selection,
+body.theme-dark code[class*="language-"]::-moz-selection,
+body.theme-dark code[class*="language-"] ::-moz-selection {
+  background: rgba(255, 138, 101, 0.3);
+}
+
+body.theme-dark pre[class*="language-"]::selection,
+body.theme-dark pre[class*="language-"] ::selection,
+body.theme-dark code[class*="language-"]::selection,
+body.theme-dark code[class*="language-"] ::selection {
+  background: rgba(255, 138, 101, 0.3);
+}
+
+body.theme-gradient pre[class*="language-"]::-moz-selection,
+body.theme-gradient pre[class*="language-"] ::-moz-selection,
+body.theme-gradient code[class*="language-"]::-moz-selection,
+body.theme-gradient code[class*="language-"] ::-moz-selection {
+  background: rgba(0, 217, 255, 0.3);
+}
+
+body.theme-gradient pre[class*="language-"]::selection,
+body.theme-gradient pre[class*="language-"] ::selection,
+body.theme-gradient code[class*="language-"]::selection,
+body.theme-gradient code[class*="language-"] ::selection {
+  background: rgba(0, 217, 255, 0.3);
+}
