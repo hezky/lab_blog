@@ -1,0 +1,3 @@
+[submodule "hezky.github.io"]
+	path = hezky.github.io
+	url = https://github.com/hezky/hezky.github.io.git

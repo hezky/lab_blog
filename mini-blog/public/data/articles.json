@@ -1,82 +1,20 @@
 [
   {
-    "id": "article-001",
-    "title": "Vítejte na našem blogu",
-    "title.en": "Welcome to Our Blog",
-    "date": "2024-01-15",
-    "filename": "articles/article-001.json",
-    "description": "První článek na našem novém blogu. Představujeme vám platformu pro sdílení myšlenek a nápadů.",
-    "description.en": "The first article on our new blog. We present to you a platform for sharing thoughts and ideas.",
-    "tags": ["úvod", "blog", "začátek"],
-    "tags.en": ["introduction", "blog", "beginning"],
-    "category": "obecné",
-    "category.en": "general",
+    "id": "article-1753387272610",
+    "title": "@dnd-kit: Problém s indexy jako ID",
+    "date": "2025-07-24",
+    "filename": "articles/article-1753387272610.json",
+    "description": "Používání indexů pole jako identifikátorů v knihovně @dnd-kit může vést k závažným chybám při přetahování, ztrátě interního stavu komponent, nesprávným animacím a výkonovým problémům. Tento článek vysvětluje, proč jsou stabilní ID klíčové pro správné fungování drag & drop logiky, jak @dnd-kit pracuje s identifikátory a nabízí správné techniky generování a správy ID. Vhodné pro všechny React vývojáře, kteří chtějí tvořit robustní a bezchybné uživatelské rozhraní.",
+    "tags": [
+      "React",
+      "Javascript",
+      "frontend"
+    ],
+    "category": "framework",
     "metadata": {
-      "readingTime": "3 min"
-    }
-  },
-  {
-    "id": "article-002", 
-    "title": "Moderní webové technologie",
-    "title.en": "Modern Web Technologies",
-    "date": "2024-01-20",
-    "filename": "articles/article-002.json",
-    "description": "Přehled nejnovějších trendů ve webovém vývoji - React, Vite a další nástroje pro rok 2024.",
-    "description.en": "Overview of the latest trends in web development - React, Vite and other tools for 2024.",
-    "tags": ["React", "JavaScript", "frontend"],
-    "tags.en": ["React", "JavaScript", "frontend"],
-    "category": "technologie",
-    "category.en": "technology",
-    "metadata": {
-      "readingTime": "5 min"
-    }
-  },
-  {
-    "id": "article-003",
-    "title": "Jak psát čistý kód",
-    "title.en": "How to Write Clean Code",
-    "date": "2024-02-01",
-    "filename": "articles/article-003.json", 
-    "description": "Praktické tipy a postupy pro psaní čitelného a udržitelného kódu. Clean code principy v praxi.",
-    "description.en": "Practical tips and techniques for writing readable and maintainable code. Clean code principles in practice.",
-    "tags": ["clean code", "best practices", "programování"],
-    "tags.en": ["clean code", "best practices", "programming"],
-    "category": "tutorial",
-    "category.en": "tutorial",
-    "metadata": {
-      "readingTime": "8 min"
-    }
-  },
-  {
-    "id": "article-004",
-    "title": "CSS Grid vs Flexbox",
-    "title.en": "CSS Grid vs Flexbox",
-    "date": "2024-02-10",
-    "filename": "articles/article-004.json",
-    "description": "Kdy použít CSS Grid a kdy Flexbox? Praktické srovnání dvou nejdůležitějších layoutových technik.",
-    "description.en": "When to use CSS Grid and when to use Flexbox? A practical comparison of the two most important layout techniques.",
-    "tags": ["CSS", "layout", "design"],
-    "tags.en": ["CSS", "layout", "design"],
-    "category": "tutorial",
-    "category.en": "tutorial",
-    "metadata": {
-      "readingTime": "6 min"
-    }
-  },
-  {
-    "id": "article-005",
-    "title": "Úvod do React Hooks",
-    "title.en": "Introduction to React Hooks",
-    "date": "2024-02-15",
-    "filename": "articles/article-005.json",
-    "description": "Kompletní průvodce React Hooks - useState, useEffect a další. Naučte se moderní React.",
-    "description.en": "Complete guide to React Hooks - useState, useEffect and more. Learn modern React.",
-    "tags": ["React", "hooks", "JavaScript"],
-    "tags.en": ["React", "hooks", "JavaScript"],
-    "category": "tutorial",
-    "category.en": "tutorial",
-    "metadata": {
-      "readingTime": "10 min"
-    }
+      "readingTime": "7 min"
+    },
+    "title.en": "@dnd-kit: Problem with indexes as IDs",
+    "description.en": "Using array indices as identifiers in the @dnd-kit library can lead to serious drag and drop errors, loss of internal component state, incorrect animations, and performance issues. This article explains why stable IDs are crucial for proper drag & drop logic, how @dnd-kit works with identifiers, and provides proper techniques for generating and managing IDs. Suitable for all React developers who want to create robust and error-free user interfaces."
   }
 ]

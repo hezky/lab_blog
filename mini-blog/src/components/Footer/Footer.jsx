@@ -4,23 +4,24 @@
 
 import React, { useState } from 'react';
 import { FormattedMessage } from 'react-intl';
+import { useNavigate } from 'react-router-dom';
 import './Footer.css';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
   const [secretClicks, setSecretClicks] = useState(0);
+  const navigate = useNavigate();
 
   const handleSecretClick = () => {
     setSecretClicks(prev => prev + 1);
     
-    // Placeholder for future secret action
     console.log('Secret button clicked!', secretClicks + 1);
     
-    // You can add your custom action here later
-    // For example: trigger hidden modal, unlock features, etc.
-    if (secretClicks + 1 === 5) {
-      console.log('Secret sequence completed!');
-      // Add your secret action here
+    // Navigate to admin page after 1 click (immediate activation)
+    if (secretClicks + 1 === 1) {
+      console.log('Secret sequence completed! Navigating to admin page...');
+      navigate('/admin');
+      setSecretClicks(0); // Reset counter
     }
   };
   
