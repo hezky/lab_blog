@@ -50,8 +50,8 @@ body.theme-gradient .admin-page__title {
 }
 
 .admin-page__back-link:hover {
-  color: var(--color-accent-orange-hover);
-  border-bottom-color: var(--color-accent-orange-hover);
+  color: #E55A2B;
+  border-bottom-color: #E55A2B;
   transform: translateX(-2px);
 }
 
@@ -196,8 +196,9 @@ body.theme-gradient .form-group label {
 }
 
 .btn-primary:hover {
-  background-color: var(--color-accent-orange-hover);
-  border-color: var(--color-accent-orange-hover);
+  background-color: #E55A2B;
+  border-color: #E55A2B;
+  color: #ffffff !important;
   transform: translateY(-2px);
   box-shadow: 0 8px 20px rgba(239, 131, 84, 0.3);
 }
@@ -540,8 +541,9 @@ body.theme-modern .btn-primary {
 }
 
 body.theme-modern .btn-primary:hover {
-  background-color: var(--color-accent-orange-hover) !important;
-  border-color: var(--color-accent-orange-hover) !important;
+  background-color: #E55A2B !important;
+  border-color: #E55A2B !important;
+  color: #ffffff !important;
 }
 
 /* Ultra-specific selectors for dark theme secondary button */
@@ -555,6 +557,13 @@ body.theme-dark .admin-page .admin-form .admin-form__actions .btn-secondary {
 
 body.theme-dark .admin-page .admin-form .admin-form__actions .btn-secondary:hover {
   background-color: rgba(255, 255, 255, 0.1) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Fix primary button hover text color for dark and gradient themes */
+body.theme-dark .btn-primary:hover,
+body.theme-gradient .btn-primary:hover {
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
 }

@@ -7,6 +7,7 @@ import { useParams, Link } from 'react-router-dom';
 import { FormattedMessage, useIntl } from 'react-intl';
 import { remark } from 'remark';
 import html from 'remark-html';
+import remarkGfm from 'remark-gfm';
 import DOMPurify from 'dompurify';
 import Prism from 'prismjs';
 import 'prismjs/components/prism-javascript';
@@ -35,8 +36,9 @@ const ArticleView = ({ fetchArticle }) => {
       try {
         const data = await fetchArticle(slug);
         
-        // Process markdown to HTML
+        // Process markdown to HTML with GFM support (tables, strikethrough, etc.)
         const processedContent = await remark()
+          .use(remarkGfm)
           .use(html)
           .process(data.markdown || '');
         
@@ -57,7 +59,7 @@ const ArticleView = ({ fetchArticle }) => {
     if (slug) {
       loadArticle();
     }
-  }, [slug, fetchArticle]);
+  }, [slug, fetchArticle, intl.locale]);
 
   // Highlight code blocks after article is loaded
   useEffect(() => {
