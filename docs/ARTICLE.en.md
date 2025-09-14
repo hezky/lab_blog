@@ -10,13 +10,13 @@ The project was born with a clear vision: to create a blogging platform that wou
 
 ### React 19 - The Heart of the Application
 
-React 19, released at the end of 2024, brings revolutionary changes to the world of component-oriented development. Our blogging platform utilizes all the latest features of this version, including React Server Components, which significantly reduce the amount of JavaScript sent to the client. The new React Compiler automatically optimizes components, meaning developers can focus on writing clean code without the need for manual optimization using useMemo or useCallback.
+React 19, released on December 5, 2024, brings revolutionary changes to the world of component-oriented development. Our blogging platform utilizes all the latest features of this version, including React Server Components, which significantly reduce the amount of JavaScript sent to the client. The new React Compiler automatically optimizes components, meaning developers can focus on writing clean code without the need for manual optimization using useMemo or useCallback.
 
 The implementation leverages the new Actions API for asynchronous operations, which is particularly evident when loading articles. The useOptimistic hook ensures immediate UI response during interactions while data loads in the background. This solution significantly improves the perceived speed of the application and user experience.
 
 ### Vite 7 - Lightning-Fast Build System
 
-Vite 7, with its new Rust-powered Rolldown bundler, represents a breakthrough in build speed. In our project, we achieve up to 16× faster build times compared to traditional bundlers. The development server starts instantly thanks to native ES modules, and Hot Module Replacement (HMR) works consistently fast regardless of application size.
+Vite 7 represents a significant performance improvement, with the upcoming integration of the Rust-powered Rolldown bundler (currently in technical preview), which promises up to 16× faster build times compared to traditional bundlers. In our project, we use the stable version of Vite 7 with default settings. The development server starts instantly thanks to native ES modules, and Hot Module Replacement (HMR) works consistently fast regardless of application size.
 
 Vite's configuration is minimalist yet powerful. We use plugin-react for JSX transformations support and Fast Refresh during development. The build process automatically optimizes assets, splits code into chunks, and applies tree-shaking for minimal production build size.
 
@@ -28,6 +28,33 @@ React Router v6 provides declarative routing for our SPA. We've implemented lazy
 
 The platform supports full internationalization thanks to React Intl. We've implemented support for Czech and English with the possibility of easily adding more languages. The system automatically detects the user's preferred language from the browser, while also allowing manual switching with persistence in localStorage. Each article can have both Czech and English versions, ensuring full content localization.
 
+## Visual Demonstration
+
+### Main Application Page
+
+The application uses a modern dark theme with accent colors from the defined palette. The hero section contains animated SVG graphics with geometric shapes that smoothly transition between different gradients. The article list is displayed in cards with subtle shadows and hover effects.
+
+```svg
+<!-- Example SVG animation from hero section -->
+<svg width="400" height="300" viewBox="0 0 400 300">
+  <defs>
+    <linearGradient id="gradient1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stopColor="#EF8354" stopOpacity="1" />
+      <stop offset="50%" stopColor="#F7464E" stopOpacity="0.8" />
+      <stop offset="100%" stopColor="#4F5D75" stopOpacity="0.6" />
+    </linearGradient>
+  </defs>
+  <!-- Animated geometric shapes -->
+  <circle cx="100" cy="150" r="60" fill="url(#gradient1)">
+    <animate attributeName="r" values="60;70;60" dur="3s" repeatCount="indefinite"/>
+  </circle>
+</svg>
+```
+
+### Language Switcher
+
+In the top right corner of the application, there's an elegant language switcher with Czech and UK flags. When switched, the entire application immediately translates, including all articles.
+
 ## Application Architecture
 
 ### Component Structure
@@ -35,6 +62,22 @@ The platform supports full internationalization thanks to React Intl. We've impl
 The application architecture follows principles of modularity and reusability. The main App component acts as an orchestrator that manages routing, internationalization, and global state. The component structure is hierarchical and logically organized:
 
 The HomePage component represents the application's entry point. It contains a hero section with animated SVG graphics that demonstrate the capabilities of the modern web. Geometric shapes with gradient fills and smooth animations create a dynamic visual experience. This graphic isn't just decorative - it demonstrates SVG animation capabilities and their performance optimization.
+
+```javascript
+// Lazy loading pages for better performance
+const HomePage = lazy(() => import('./pages/HomePage/HomePage'));
+const ArticlePage = lazy(() => import('./pages/ArticlePage/ArticlePage'));
+const AdminPage = lazy(() => import('./pages/AdminPage/AdminPage'));
+
+// Usage in router with Suspense for loading state
+<Routes>
+  <Route path="/" element={
+    <Suspense fallback={<PageLoader />}>
+      <HomePage />
+    </Suspense>
+  } />
+</Routes>
+```
 
 ArticleList and ArticleCard components implement efficient display of article lists. They utilize skeleton loading states for better perceived performance during data loading. Each article card displays a preview with metadata such as publication date, category, and tags. The card design follows modern card-based UI patterns with subtle shadows and hover effects.
 
@@ -45,6 +88,25 @@ The ArticlePage component is responsible for displaying individual articles. It 
 The application uses a combination of local state in components and global state for language settings. Data flow is unidirectional, ensuring predictability and easy debugging. The Articles service layer abstracts all data fetching logic, allowing for easy data source changes in the future.
 
 We've implemented a custom system for detecting language changes that uses a combination of storage events for cross-tab synchronization and custom events for same-tab updates. This system ensures that language changes immediately reflect across all open application tabs.
+
+```javascript
+// System for processing articles by language
+const processArticlesForLanguage = (articles, language) => {
+  return articles.map(article => {
+    const isEnglish = language === 'en';
+
+    return {
+      ...article,
+      title: isEnglish && article['title.en'] ?
+        article['title.en'] : article.title,
+      description: isEnglish && article['description.en'] ?
+        article['description.en'] : article.description,
+      tags: isEnglish && article['tags.en'] ?
+        article['tags.en'] : article.tags,
+    };
+  });
+};
+```
 
 ### Styling and Design System
 
@@ -73,6 +135,25 @@ The article structure looks as follows:
 ### Service Layer
 
 The Articles service provides abstraction over the data layer. It implements methods for fetching article lists and individual articles with automatic language detection. The service uses Axios for HTTP requests with built-in error handling and retry logic.
+
+```javascript
+// Loading articles from local JSON file
+export const fetchArticles = async () => {
+  try {
+    const response = await axios.get('/data/articles.json');
+    const language = getCurrentLanguage();
+    return processArticlesForLanguage(response.data, language);
+  } catch (error) {
+    console.error('Error fetching articles:', error);
+    const language = getCurrentLanguage();
+    throw new Error(
+      language === 'cs' ?
+        'Nepodařilo se načíst seznam článků' :
+        'Failed to load articles list'
+    );
+  }
+};
+```
 
 The key function is processArticlesForLanguage, which automatically selects the correct language version of fields based on current settings. This solution ensures that components always receive data in the correct language without needing their own language selection logic.
 

@@ -10,13 +10,13 @@ Projekt vznikl s jasnou vizí: vytvořit blogovou platformu, která by byla snad
 
 ### React 19 - Srdce aplikace
 
-React 19, vydaný na konci roku 2024, přináší revoluční změny do světa komponentově orientovaného vývoje. Naše blogová platforma využívá všechny nejnovější funkce této verze, včetně React Server Components, které výrazně snižují množství JavaScriptu odesílaného klientovi. Nový React Compiler automaticky optimalizuje komponenty, což znamená, že vývojáři se mohou soustředit na psaní čistého kódu bez nutnosti manuální optimalizace pomocí useMemo nebo useCallback.
+React 19, vydaný 5. prosince 2024, přináší revoluční změny do světa komponentově orientovaného vývoje. Naše blogová platforma využívá všechny nejnovější funkce této verze, včetně React Server Components, které výrazně snižují množství JavaScriptu odesílaného klientovi. Nový React Compiler automaticky optimalizuje komponenty, což znamená, že vývojáři se mohou soustředit na psaní čistého kódu bez nutnosti manuální optimalizace pomocí useMemo nebo useCallback.
 
 Implementace využívá nové Actions API pro asynchronní operace, což je patrné zejména při načítání článků. Hook useOptimistic zajišťuje okamžitou odezvu uživatelského rozhraní při interakcích, zatímco data se načítají na pozadí. Toto řešení výrazně zlepšuje vnímanou rychlost aplikace a uživatelskou zkušenost.
 
 ### Vite 7 - Bleskurychlý build systém
 
-Vite 7, s novým Rust-powered bundlerem Rolldown, představuje průlom v rychlosti buildování. V našem projektu dosahujeme až 16× rychlejších build časů oproti tradičním bundlerům. Development server startuje okamžitě díky využití nativních ES modulů, a Hot Module Replacement (HMR) funguje konzistentně rychle bez ohledu na velikost aplikace.
+Vite 7 představuje významné vylepšení výkonu, s připravovanou integrací Rust-powered bundleru Rolldown (aktuálně v technical preview), který slibuje až 16× rychlejší build časy oproti tradičním bundlerům. V našem projektu využíváme stabilní verzi Vite 7 s výchozím nastavením. Development server startuje okamžitě díky využití nativních ES modulů, a Hot Module Replacement (HMR) funguje konzistentně rychle bez ohledu na velikost aplikace.
 
 Konfigurace Vite je minimalistická, ale zároveň výkonná. Využíváme plugin-react pro podporu JSX transformací a Fast Refresh během vývoje. Build proces automaticky optimalizuje assety, rozděluje kód na chunky a aplikuje tree-shaking pro minimální velikost produkčního buildu.
 
@@ -28,6 +28,33 @@ React Router v6 poskytuje deklarativní routing pro naši SPA. Implementovali js
 
 Platforma podporuje plnou internacionalizaci díky React Intl. Implementovali jsme podporu pro češtinu a angličtinu s možností snadného přidání dalších jazyků. Systém automaticky detekuje preferovaný jazyk uživatele z prohlížeče, ale zároveň umožňuje manuální přepínání s perzistencí v localStorage. Každý článek může mít svou českou i anglickou verzi, což zajišťuje plnou lokalizaci obsahu.
 
+## Vizuální ukázka
+
+### Hlavní stránka aplikace
+
+Aplikace používá moderní tmavé téma s akcentními barvami z definované palety. Hero sekce obsahuje animovanou SVG grafiku s geometrickými tvary, které plynule přecházejí mezi různými gradienty. Seznam článků je zobrazen v kartách s jemnými stíny a hover efekty.
+
+```svg
+<!-- Příklad SVG animace z hero sekce -->
+<svg width="400" height="300" viewBox="0 0 400 300">
+  <defs>
+    <linearGradient id="gradient1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stopColor="#EF8354" stopOpacity="1" />
+      <stop offset="50%" stopColor="#F7464E" stopOpacity="0.8" />
+      <stop offset="100%" stopColor="#4F5D75" stopOpacity="0.6" />
+    </linearGradient>
+  </defs>
+  <!-- Animované geometrické tvary -->
+  <circle cx="100" cy="150" r="60" fill="url(#gradient1)">
+    <animate attributeName="r" values="60;70;60" dur="3s" repeatCount="indefinite"/>
+  </circle>
+</svg>
+```
+
+### Přepínač jazyků
+
+V pravém horním rohu aplikace se nachází elegantní přepínač jazyků s vlajkami ČR a UK. Při přepnutí se celá aplikace okamžitě přeloží včetně všech článků.
+
 ## Architektura aplikace
 
 ### Komponentová struktura
@@ -35,6 +62,22 @@ Platforma podporuje plnou internacionalizaci díky React Intl. Implementovali js
 Architektura aplikace následuje principy modularity a znovupoužitelnosti. Hlavní App komponenta funguje jako orchestrátor, který řídí routing, internacionalizaci a globální stav. Struktura komponent je hierarchická a logicky organizovaná:
 
 HomePage komponenta představuje vstupní bod aplikace. Obsahuje hero sekci s animovanou SVG grafikou, která demonstruje možnosti moderního webu. Geometrické tvary s gradientovými výplněmi a plynulými animacemi vytvářejí dynamický vizuální zážitek. Tato grafika není jen dekorativní - demonstruje schopnosti SVG animací a jejich optimalizaci pro výkon.
+
+```javascript
+// Lazy loading stránek pro lepší výkon
+const HomePage = lazy(() => import('./pages/HomePage/HomePage'));
+const ArticlePage = lazy(() => import('./pages/ArticlePage/ArticlePage'));
+const AdminPage = lazy(() => import('./pages/AdminPage/AdminPage'));
+
+// Použití v routeru s Suspense pro loading state
+<Routes>
+  <Route path="/" element={
+    <Suspense fallback={<PageLoader />}>
+      <HomePage />
+    </Suspense>
+  } />
+</Routes>
+```
 
 ArticleList a ArticleCard komponenty implementují efektivní zobrazení seznamu článků. Využívají skeleton loading states pro lepší perceived performance během načítání dat. Každá karta článku zobrazuje náhled s metadaty jako datum publikace, kategorie a tagy. Design karet následuje moderní card-based UI pattern s jemnými stíny a hover efekty.
 
@@ -45,6 +88,25 @@ ArticlePage komponenta zodpovídá za zobrazení jednotlivých článků. Implem
 Aplikace využívá kombinaci lokálního stavu v komponentách a globálního stavu pro jazykové nastavení. Datový tok je jednosměrný, což zajišťuje předvídatelnost a snadné debugování. Articles service layer abstrahuje veškerou logiku pro načítání dat, což umožňuje snadnou změnu datového zdroje v budoucnu.
 
 Implementovali jsme vlastní systém pro detekci změny jazyka, který využívá kombinaci storage events pro cross-tab synchronizaci a custom events pro same-tab aktualizace. Tento systém zajišťuje, že změna jazyka se okamžitě projeví ve všech otevřených záložkách aplikace.
+
+```javascript
+// Systém pro zpracování článků podle jazyka
+const processArticlesForLanguage = (articles, language) => {
+  return articles.map(article => {
+    const isEnglish = language === 'en';
+
+    return {
+      ...article,
+      title: isEnglish && article['title.en'] ?
+        article['title.en'] : article.title,
+      description: isEnglish && article['description.en'] ?
+        article['description.en'] : article.description,
+      tags: isEnglish && article['tags.en'] ?
+        article['tags.en'] : article.tags,
+    };
+  });
+};
+```
 
 ### Styling a design systém
 
@@ -73,6 +135,25 @@ Struktura článku vypadá následovně:
 ### Service layer
 
 Articles service poskytuje abstrakci nad datovou vrstvou. Implementuje metody pro načítání seznamu článků i jednotlivých článků s automatickou detekcí jazyka. Service využívá Axios pro HTTP požadavky s built-in error handling a retry logiku.
+
+```javascript
+// Načítání článků z lokálního JSON souboru
+export const fetchArticles = async () => {
+  try {
+    const response = await axios.get('/data/articles.json');
+    const language = getCurrentLanguage();
+    return processArticlesForLanguage(response.data, language);
+  } catch (error) {
+    console.error('Error fetching articles:', error);
+    const language = getCurrentLanguage();
+    throw new Error(
+      language === 'cs' ?
+        'Nepodařilo se načíst seznam článků' :
+        'Failed to load articles list'
+    );
+  }
+};
+```
 
 Klíčovou funkcí je processArticlesForLanguage, která automaticky vybírá správnou jazykovou verzi polí na základě aktuálního nastavení. Toto řešení zajišťuje, že komponenty vždy dostanou data ve správném jazyce bez nutnosti vlastní logiky pro výběr jazyka.
 
