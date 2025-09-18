@@ -1,0 +1,102 @@
+[
+  {
+    "id": "article-1758142547398",
+    "title": "Matrix Binary Screensaver",
+    "title.en": "Matrix Binary Screensaver",
+    "date": "2025-09-17",
+    "filename": "articles/article-1758142547398.json",
+    "description": "Cesta od ikonického efektu k moderní webové implementaci.",
+    "description.en": "Journey from Iconic Effect to Modern Web Implementation.",
+    "tags": [
+      "React",
+      "Javascript",
+      "Frontend"
+    ],
+    "tags.en": [
+      "React",
+      "Javascript",
+      "Frontend"
+    ],
+    "category": "tutorial, technologie",
+    "category.en": "tutorial, technology",
+    "metadata": {
+      "readingTime": "10 min"
+    }
+  },
+  {
+    "id": "article-1757876922290",
+    "title": "Mini Blog Platform",
+    "title.en": "Mini Blog Platform",
+    "date": "2025-09-14",
+    "filename": "articles/article-1757879304405.json",
+    "description": "Moderní řešení pro publikování článků v React ekosystému.",
+    "description.en": "A Modern Solution for Article Publishing in the React Ecosystem.",
+    "tags": [
+      "React",
+      "Vite",
+      "GitHub Pages",
+      "SPA",
+      "Blog"
+    ],
+    "tags.en": [
+      "React",
+      "Vite",
+      "GitHub Pages",
+      "SPA",
+      "Blog"
+    ],
+    "category": "tutorial, technologie, Web",
+    "category.en": "tutorial, technology, Web",
+    "metadata": {
+      "readingTime": "15 min"
+    }
+  },
+  {
+    "id": "article-1757854696834",
+    "title": "Universal Process Manager",
+    "title.en": "Universal Process Manager",
+    "date": "2025-09-14",
+    "filename": "articles/article-1757854696834.json",
+    "description": "Robustní systém pro správu procesů s automatickým restartováním, monitoringem zdraví a čistým oddělením od spravovaných aplikací.",
+    "description.en": "A robust, production-ready process management system with automatic restarts, health monitoring, and clean separation from managed applications.",
+    "tags": [
+      "process-manager",
+      "python",
+      "sqlite",
+      "architektura",
+      "monitoring",
+      "zdravi-aplikaci"
+    ],
+    "tags.en": [
+      "process-manager",
+      "python",
+      "sqlite",
+      "architecture",
+      "monitoring",
+      "health-checks"
+    ],
+    "category": "tutorial, technologie",
+    "category.en": "tutorial, technology",
+    "metadata": {
+      "readingTime": "15 min"
+    }
+  },
+  {
+    "id": "article-1753387272610",
+    "title": "@dnd-kit: Problém s indexy jako ID",
+    "date": "2025-07-24",
+    "filename": "articles/article-1753387272610.json",
+    "description": "Používání indexů pole jako identifikátorů v knihovně @dnd-kit může vést k závažným chybám při přetahování, ztrátě interního stavu komponent, nesprávným animacím a výkonovým problémům. Tento článek vysvětluje, proč jsou stabilní ID klíčové pro správné fungování drag & drop logiky, jak @dnd-kit pracuje s identifikátory a nabízí správné techniky generování a správy ID. Vhodné pro všechny React vývojáře, kteří chtějí tvořit robustní a bezchybné uživatelské rozhraní.",
+    "tags": [
+      "React",
+      "Javascript",
+      "frontend"
+    ],
+    "category": "framework",
+    "metadata": {
+      "readingTime": "7 min"
+    },
+    "title.en": "@dnd-kit: Problem with indexes as IDs",
+    "description.en": "Using array indices as identifiers in the @dnd-kit library can lead to serious drag and drop errors, loss of internal component state, incorrect animations, and performance issues. This article explains why stable IDs are crucial for proper drag & drop logic, how @dnd-kit works with identifiers, and provides proper techniques for generating and managing IDs. Suitable for all React developers who want to create robust and error-free user interfaces."
+  }
+]

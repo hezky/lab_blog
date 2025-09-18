@@ -1,0 +1,102 @@
+/* src/components/Header/Header.css */
+/* Header component styles using BEM methodology */
+/* Mobile-first responsive design */
+
+.header {
+  background-color: var(--color-white);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+}
+
+.header__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-md) 0;
+  min-height: 60px;
+}
+
+.header__logo {
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.header__logo:hover {
+  opacity: 0.8;
+}
+
+.header__title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  margin: 0;
+  letter-spacing: -0.5px;
+}
+
+.header__nav {
+  display: flex;
+  gap: var(--spacing-lg);
+  align-items: center;
+  margin-left: auto;
+}
+
+.header__nav-link {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-base);
+  font-weight: 500;
+  text-decoration: none;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: 4px;
+  transition: color 0.2s ease;
+  position: relative;
+}
+
+.header__nav-link:hover {
+  color: var(--color-accent-orange);
+}
+
+.header__nav-link--active {
+  color: var(--color-accent-orange);
+}
+
+.header__nav-link--active::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30px;
+  height: 2px;
+  background-color: var(--color-accent-orange);
+}
+
+/* Mobile styles */
+@media (max-width: 767px) {
+  .header__title {
+    font-size: 1.25rem;
+  }
+  
+  .header__nav {
+    gap: var(--spacing-md);
+  }
+  
+  .header__nav-link {
+    font-size: var(--font-size-small);
+    padding: var(--spacing-xs);
+  }
+}
+
+/* Tablet and desktop styles */
+@media (min-width: 768px) {
+  .header__inner {
+    padding: var(--spacing-lg) 0;
+    min-height: 80px;
+  }
+  
+  .header__title {
+    font-size: 1.75rem;
+  }
+}

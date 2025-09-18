@@ -1,0 +1,385 @@
+/* src/styles/global.css */
+/* Global styles and color palette */
+/* Does NOT contain component-specific styles */
+
+:root {
+  /* Default Modern Theme */
+  --color-primary-dark: #2C3E50;
+  --color-accent-orange: #FF6B35;
+  --color-neutral-light: #F8F8F8;
+  --color-neutral-gray: #E8E8E8;
+  --color-white: #FFFFFF;
+  --color-text-gray: #6B7280;
+  
+  /* Semantic colors */
+  --color-background: var(--color-white);
+  --color-text-primary: var(--color-primary-dark);
+  --color-text-secondary: var(--color-text-gray);
+  --color-border: var(--color-neutral-gray);
+  --color-accent: var(--color-accent-orange);
+  
+  /* Typography */
+  --font-family-base: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+  --font-size-base: 16px;
+  --font-size-small: 14px;
+  --font-size-large: 18px;
+  --font-size-h1: 2rem;
+  --font-size-h2: 1.5rem;
+  --font-size-h3: 1.25rem;
+  --line-height-base: 1.5;
+  
+  /* Spacing */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-xxl: 3rem;
+  
+  /* Breakpoints */
+  --breakpoint-mobile: 768px;
+  --breakpoint-tablet: 1024px;
+  --breakpoint-desktop: 1280px;
+  
+  /* Borders and shadows */
+  --border-radius: 4px;
+  --box-shadow-light: 0 2px 4px rgba(45, 49, 66, 0.1);
+  --box-shadow-medium: 0 4px 8px rgba(45, 49, 66, 0.15);
+  --box-shadow-heavy: 0 8px 16px rgba(45, 49, 66, 0.2);
+  
+  /* Transitions */
+  --transition-base: all 0.3s ease;
+}
+
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: var(--font-size-base);
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-family-base);
+  line-height: var(--line-height-base);
+  color: var(--color-text-primary);
+  background-color: var(--color-background);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: var(--spacing-md);
+  color: var(--color-text-primary);
+}
+
+h1 {
+  font-size: var(--font-size-h1);
+}
+
+h2 {
+  font-size: var(--font-size-h2);
+}
+
+h3 {
+  font-size: var(--font-size-h3);
+}
+
+p {
+  margin-bottom: var(--spacing-md);
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+  transition: var(--transition-base);
+}
+
+a:hover {
+  color: var(--color-secondary-dark);
+}
+
+/* Utility classes */
+.container {
+  width: 100%;
+  max-width: var(--breakpoint-desktop);
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding: 0 var(--spacing-lg);
+  }
+}
+
+/* Accessibility */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Focus styles for accessibility */
+*:focus {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Remove focus outline for mouse users */
+*:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Loading states */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.skeleton {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  background-color: var(--color-neutral-gray);
+  opacity: 0.3;
+}
+
+/* Theme 1: Modern (Default) */
+body.theme-modern {
+  --color-primary-dark: #2C3E50;
+  --color-accent-orange: #FF6B35;
+  --color-neutral-light: #F8F8F8;
+  --color-neutral-gray: #E8E8E8;
+  --color-white: #FFFFFF;
+  --color-text-gray: #6B7280;
+  --color-background: var(--color-white);
+  --color-text-primary: var(--color-primary-dark);
+  --color-text-secondary: var(--color-text-gray);
+  --color-border: var(--color-neutral-gray);
+  --color-accent: var(--color-accent-orange);
+}
+
+/* Theme 2: Dark Mode */
+body.theme-dark {
+  --color-primary-dark: #1a1a1a;
+  --color-accent-orange: #FF6B35;
+  --color-neutral-light: #2d2d2d;
+  --color-neutral-gray: #404040;
+  --color-white: #1a1a1a;
+  --color-text-gray: #a0a0a0;
+  --color-background: #121212;
+  --color-text-primary: #e0e0e0;
+  --color-text-secondary: #b0b0b0;
+  --color-border: #333333;
+  --color-accent: #FF8A65;
+}
+
+body.theme-dark .header {
+  background-color: #1a1a1a;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+body.theme-dark .header__title {
+  color: #FF8A65;
+}
+
+body.theme-dark .header__nav-link {
+  color: #b0b0b0;
+}
+
+body.theme-dark .header__nav-link:hover,
+body.theme-dark .header__nav-link--active {
+  color: #FF8A65;
+}
+
+body.theme-dark .article-card {
+  background-color: #1e1e1e;
+  border-color: #333333;
+}
+
+body.theme-dark .home-page__hero {
+  background-color: #1a1a1a;
+}
+
+body.theme-dark .home-page__title {
+  color: #e0e0e0;
+}
+
+body.theme-dark .home-page__section-title {
+  color: #e0e0e0;
+}
+
+body.theme-dark .footer {
+  background-color: #0d0d0d;
+}
+
+body.theme-dark .footer__title {
+  color: #FF8A65;
+}
+
+body.theme-dark .footer__description {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+body.theme-dark .footer__copyright-text {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* Code blocks in dark theme */
+body.theme-dark .article-view__content code {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #FF8A65;
+}
+
+body.theme-dark .article-view__content pre {
+  background-color: #0d0d0d;
+  border: 1px solid #333333;
+  color: #e0e0e0;
+}
+
+body.theme-dark .article-view__content pre code {
+  color: #e0e0e0;
+  background-color: transparent;
+}
+
+/* Theme 3: Cyberpunk Neon */
+body.theme-gradient {
+  --color-primary-dark: #0a0e27;
+  --color-accent-orange: #00D9FF;
+  --color-neutral-light: #1a1f3a;
+  --color-neutral-gray: #2a3050;
+  --color-white: #FFFFFF;
+  --color-text-gray: #64748b;
+  --color-background: #0f172a;
+  --color-text-primary: #e2e8f0;
+  --color-text-secondary: #94a3b8;
+  --color-border: #1e293b;
+  --color-accent: #00D9FF;
+}
+
+body.theme-gradient {
+  background: #0f172a;
+  min-height: 100vh;
+  position: relative;
+}
+
+body.theme-gradient::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 50%, rgba(0, 217, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(255, 0, 128, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 40% 20%, rgba(120, 119, 255, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+body.theme-gradient .header {
+  background: rgba(10, 14, 39, 0.8);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #00D9FF;
+}
+
+body.theme-gradient .header__title {
+  color: #00D9FF;
+  text-shadow: 0 0 20px rgba(0, 217, 255, 0.5);
+}
+
+body.theme-gradient .header__nav-link {
+  color: #94a3b8;
+}
+
+body.theme-gradient .header__nav-link:hover {
+  color: #00D9FF;
+  text-shadow: 0 0 10px rgba(0, 217, 255, 0.8);
+}
+
+body.theme-gradient .header__nav-link--active {
+  color: #00D9FF;
+}
+
+body.theme-gradient .article-card {
+  background: rgba(26, 31, 58, 0.6);
+  border: 1px solid rgba(0, 217, 255, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+body.theme-gradient .article-card:hover {
+  border-color: #00D9FF;
+  box-shadow: 0 0 30px rgba(0, 217, 255, 0.3);
+  background: rgba(26, 31, 58, 0.8);
+}
+
+body.theme-gradient .article-card__title {
+  color: #e2e8f0;
+}
+
+body.theme-gradient .article-card:hover .article-card__title {
+  color: #00D9FF;
+}
+
+body.theme-gradient .article-card__date {
+  color: #00D9FF;
+  opacity: 0.7;
+}
+
+body.theme-gradient .article-card__footer {
+  background: rgba(0, 217, 255, 0.05);
+  border-top: 1px solid rgba(0, 217, 255, 0.2);
+}
+
+body.theme-gradient .home-page__hero {
+  background: transparent;
+  position: relative;
+}
+
+body.theme-gradient .home-page__hero::after {
+  background: linear-gradient(90deg, transparent 0%, #00D9FF 50%, transparent 100%);
+  height: 2px;
+  box-shadow: 0 0 20px rgba(0, 217, 255, 0.5);
+}
+
+body.theme-gradient .footer {
+  background: rgba(10, 14, 39, 0.9);
+  border-top: 2px solid #00D9FF;
+  box-shadow: 0 -5px 40px rgba(0, 217, 255, 0.2);
+}
+
+/* Code blocks in neon theme */
+body.theme-gradient .article-view__content code {
+  background-color: rgba(0, 217, 255, 0.1);
+  color: #00D9FF;
+  border: 1px solid rgba(0, 217, 255, 0.2);
+}
+
+body.theme-gradient .article-view__content pre {
+  background-color: rgba(10, 14, 39, 0.9);
+  border: 1px solid rgba(0, 217, 255, 0.3);
+  color: #e2e8f0;
+}
+
+body.theme-gradient .article-view__content pre code {
+  color: #e2e8f0;
+  background-color: transparent;
+  border: none;
+}

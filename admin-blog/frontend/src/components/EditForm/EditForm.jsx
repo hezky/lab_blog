@@ -1,0 +1,262 @@
+// admin-blog/frontend/src/components/EditForm/EditForm.jsx
+// Form component for editing article content
+// Does NOT handle image uploads or rich text editing
+
+import React, { useState, useEffect } from 'react';
+import './EditForm.css';
+
+const EditForm = ({ article, onSave, onCancel, isLoading }) => {
+  const [formData, setFormData] = useState({
+    title: '',
+    title_en: '',
+    description: '',
+    description_en: '',
+    markdown: '',
+    markdown_en: '',
+    tags: [],
+    tags_en: [],
+    category: '',
+    category_en: '',
+    metadata: {}
+  });
+
+  const [tagsInput, setTagsInput] = useState('');
+  const [tagsEnInput, setTagsEnInput] = useState('');
+
+  useEffect(() => {
+    if (article) {
+      setFormData({
+        title: article.title || '',
+        title_en: article['title.en'] || article.title_en || '',
+        description: article.description || '',
+        description_en: article['description.en'] || article.description_en || '',
+        markdown: article.markdown || '',
+        markdown_en: article['markdown.en'] || article.markdown_en || '',
+        tags: article.tags || [],
+        tags_en: article['tags.en'] || article.tags_en || [],
+        category: article.category || '',
+        category_en: article['category.en'] || article.category_en || '',
+        metadata: article.metadata || {}
+      });
+      setTagsInput((article.tags || []).join(', '));
+      setTagsEnInput((article['tags.en'] || article.tags_en || []).join(', '));
+    } else {
+      // New article
+      setFormData({
+        title: '',
+        title_en: '',
+        description: '',
+        description_en: '',
+        markdown: '',
+        markdown_en: '',
+        tags: [],
+        tags_en: [],
+        category: '',
+        category_en: '',
+        metadata: { readingTime: '5 min' }
+      });
+      setTagsInput('');
+      setTagsEnInput('');
+    }
+  }, [article]);
+
+  const handleInputChange = (field, value) => {
+    setFormData(prev => ({
+      ...prev,
+      [field]: value
+    }));
+  };
+
+  const handleTagsChange = (value, isEnglish = false) => {
+    if (isEnglish) {
+      setTagsEnInput(value);
+      const tags = value.split(',').map(tag => tag.trim()).filter(tag => tag);
+      handleInputChange('tags_en', tags);
+    } else {
+      setTagsInput(value);
+      const tags = value.split(',').map(tag => tag.trim()).filter(tag => tag);
+      handleInputChange('tags', tags);
+    }
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    onSave(formData);
+  };
+
+  const handleMetadataChange = (key, value) => {
+    setFormData(prev => ({
+      ...prev,
+      metadata: {
+        ...prev.metadata,
+        [key]: value
+      }
+    }));
+  };
+
+  return (
+    <div className="edit-form">
+      <div className="edit-form__header">
+        <h2 className="edit-form__title">
+          {article ? 'Editace článku' : 'Nový článek'}
+        </h2>
+      </div>
+
+      <form onSubmit={handleSubmit} className="edit-form__form">
+        {/* Czech version */}
+        <div className="edit-form__section">
+          <h3 className="edit-form__section-title">Česká verze</h3>
+
+          <div className="edit-form__field">
+            <label className="edit-form__label">Titulek *</label>
+            <input
+              type="text"
+              className="edit-form__input"
+              value={formData.title}
+              onChange={(e) => handleInputChange('title', e.target.value)}
+              required
+            />
+          </div>
+
+          <div className="edit-form__field">
+            <label className="edit-form__label">Popis *</label>
+            <textarea
+              className="edit-form__textarea edit-form__textarea--small"
+              value={formData.description}
+              onChange={(e) => handleInputChange('description', e.target.value)}
+              rows="3"
+              required
+            />
+          </div>
+
+          <div className="edit-form__field">
+            <label className="edit-form__label">Obsah (Markdown) *</label>
+            <textarea
+              className="edit-form__textarea edit-form__textarea--large"
+              value={formData.markdown}
+              onChange={(e) => handleInputChange('markdown', e.target.value)}
+              rows="12"
+              required
+            />
+          </div>
+
+          <div className="edit-form__field">
+            <label className="edit-form__label">Tagy (oddělené čárkou)</label>
+            <input
+              type="text"
+              className="edit-form__input"
+              value={tagsInput}
+              onChange={(e) => handleTagsChange(e.target.value)}
+              placeholder="React, JavaScript, Frontend"
+            />
+          </div>
+
+          <div className="edit-form__field">
+            <label className="edit-form__label">Kategorie</label>
+            <input
+              type="text"
+              className="edit-form__input"
+              value={formData.category}
+              onChange={(e) => handleInputChange('category', e.target.value)}
+              placeholder="tutorial, technologie"
+            />
+          </div>
+        </div>
+
+        {/* English version */}
+        <div className="edit-form__section">
+          <h3 className="edit-form__section-title">Anglická verze (volitelné)</h3>
+
+          <div className="edit-form__field">
+            <label className="edit-form__label">Title</label>
+            <input
+              type="text"
+              className="edit-form__input"
+              value={formData.title_en}
+              onChange={(e) => handleInputChange('title_en', e.target.value)}
+            />
+          </div>
+
+          <div className="edit-form__field">
+            <label className="edit-form__label">Description</label>
+            <textarea
+              className="edit-form__textarea edit-form__textarea--small"
+              value={formData.description_en}
+              onChange={(e) => handleInputChange('description_en', e.target.value)}
+              rows="3"
+            />
+          </div>
+
+          <div className="edit-form__field">
+            <label className="edit-form__label">Content (Markdown)</label>
+            <textarea
+              className="edit-form__textarea edit-form__textarea--large"
+              value={formData.markdown_en}
+              onChange={(e) => handleInputChange('markdown_en', e.target.value)}
+              rows="12"
+            />
+          </div>
+
+          <div className="edit-form__field">
+            <label className="edit-form__label">Tags (comma separated)</label>
+            <input
+              type="text"
+              className="edit-form__input"
+              value={tagsEnInput}
+              onChange={(e) => handleTagsChange(e.target.value, true)}
+              placeholder="React, JavaScript, Frontend"
+            />
+          </div>
+
+          <div className="edit-form__field">
+            <label className="edit-form__label">Category</label>
+            <input
+              type="text"
+              className="edit-form__input"
+              value={formData.category_en}
+              onChange={(e) => handleInputChange('category_en', e.target.value)}
+              placeholder="tutorial, technology"
+            />
+          </div>
+        </div>
+
+        {/* Metadata */}
+        <div className="edit-form__section">
+          <h3 className="edit-form__section-title">Metadata</h3>
+
+          <div className="edit-form__field">
+            <label className="edit-form__label">Doba čtení</label>
+            <input
+              type="text"
+              className="edit-form__input"
+              value={formData.metadata.readingTime || ''}
+              onChange={(e) => handleMetadataChange('readingTime', e.target.value)}
+              placeholder="5 min"
+            />
+          </div>
+        </div>
+
+        {/* Action buttons */}
+        <div className="edit-form__actions">
+          <button
+            type="button"
+            className="edit-form__button edit-form__button--secondary"
+            onClick={onCancel}
+            disabled={isLoading}
+          >
+            Zrušit
+          </button>
+          <button
+            type="submit"
+            className="edit-form__button edit-form__button--primary"
+            disabled={isLoading}
+          >
+            {isLoading ? 'Ukládám...' : 'Uložit'}
+          </button>
+        </div>
+      </form>
+    </div>
+  );
+};
+
+export default EditForm;

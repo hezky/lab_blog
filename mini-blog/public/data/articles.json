@@ -1,5 +1,57 @@
 [
   {
+    "id": "article-1758142547398",
+    "title": "Matrix Binary Screensaver",
+    "title.en": "Matrix Binary Screensaver",
+    "date": "2025-09-17",
+    "filename": "articles/article-1758142547398.json",
+    "description": "Cesta od ikonického efektu k moderní webové implementaci.",
+    "description.en": "Journey from Iconic Effect to Modern Web Implementation.",
+    "tags": [
+      "React",
+      "Javascript",
+      "Frontend"
+    ],
+    "tags.en": [
+      "React",
+      "Javascript",
+      "Frontend"
+    ],
+    "category": "tutorial, technologie",
+    "category.en": "tutorial, technology",
+    "metadata": {
+      "readingTime": "10 min"
+    }
+  },
+  {
+    "id": "article-1757876922290",
+    "title": "Mini Blog Platform",
+    "title.en": "Mini Blog Platform",
+    "date": "2025-09-14",
+    "filename": "articles/article-1757879304405.json",
+    "description": "Moderní řešení pro publikování článků v React ekosystému.",
+    "description.en": "A Modern Solution for Article Publishing in the React Ecosystem.",
+    "tags": [
+      "React",
+      "Vite",
+      "GitHub Pages",
+      "SPA",
+      "Blog"
+    ],
+    "tags.en": [
+      "React",
+      "Vite",
+      "GitHub Pages",
+      "SPA",
+      "Blog"
+    ],
+    "category": "tutorial, technologie, Web",
+    "category.en": "tutorial, technology, Web",
+    "metadata": {
+      "readingTime": "15 min"
+    }
+  },
+  {
     "id": "article-1757854696834",
     "title": "Universal Process Manager",
     "title.en": "Universal Process Manager",
@@ -27,32 +79,6 @@
     "category.en": "tutorial, technology",
     "metadata": {
       "readingTime": "15 min"
-    }
-  },
-  {
-    "id": "article-1757520132204",
-    "title": "Mini Blog Platform, moderního řešení pro publikování článků",
-    "title.en": "Mini Blog Platform, a modern solution for publishing articles",
-    "date": "2025-09-10",
-    "filename": "articles/article-1757520132204.json",
-    "description": "Mini Blog Platform je moderní řešení pro publikování článků postavené na nejnovějších technologiích React ekosystému. Projekt je hostován na GitHub Pages pod doménou hezky.github.io.",
-    "description.en": "\nMini Blog Platform is a modern solution for publishing articles built on the latest technologies of the React ecosystem. The project is hosted on GitHub Pages under the domain hezky.github.io.",
-    "tags": [
-      "web",
-      "blog",
-      "Javascript",
-      "Frontend"
-    ],
-    "tags.en": [
-      "web",
-      "blog",
-      "Javascript",
-      "frontend"
-    ],
-    "category": "tutorial, technologie",
-    "category.en": "tutorial, technology",
-    "metadata": {
-      "readingTime": "5 min"
     }
   },
   {
