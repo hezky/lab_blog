@@ -25,6 +25,8 @@ const StyleSwitcher = () => {
     document.body.classList.add(`theme-${activeTheme}`);
     // Save to localStorage
     localStorage.setItem('selectedTheme', activeTheme);
+    // Dispatch custom event to notify other components
+    window.dispatchEvent(new CustomEvent('themeChanged', { detail: activeTheme }));
   }, [activeTheme]);
 
   return (

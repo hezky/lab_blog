@@ -1,13 +1,44 @@
 // admin-blog/frontend/src/components/Preview/Preview.jsx
-// Preview component for displaying article content
+// Preview component for displaying article content with internationalization
 // Does NOT handle syntax highlighting or advanced markdown features
 
 import React from 'react';
+import { FormattedMessage, useIntl } from 'react-intl';
 import './Preview.css';
 
 const Preview = ({ article, formData, onDelete }) => {
+  const intl = useIntl();
+  const locale = intl.locale;
+
   // Use form data if editing, otherwise use article data
   const data = formData || article;
+
+  // Get localized content based on current language
+  const getLocalizedContent = (data) => {
+    if (!data) return null;
+
+    if (locale === 'cs') {
+      return {
+        title: data.title,
+        description: data.description,
+        markdown: data.markdown,
+        tags: data.tags,
+        category: data.category
+      };
+    } else {
+      return {
+        title: data.title_en || data['title.en'] || data.title,
+        description: data.description_en || data['description.en'] || data.description,
+        markdown: data.markdown_en || data['markdown.en'] || data.markdown,
+        tags: data.tags_en || data['tags.en'] || data.tags,
+        category: data.category_en || data['category.en'] || data.category
+      };
+    }
+  };
+
+  const localizedData = React.useMemo(() => {
+    return getLocalizedContent(data);
+  }, [data, locale]);
 
   const formatMarkdown = (markdown) => {
     if (!markdown) return '';
@@ -38,8 +69,8 @@ const Preview = ({ article, formData, onDelete }) => {
     return (
       <div className="preview preview--empty">
         <div className="preview__empty-state">
-          <h2>Žádný článek není vybrán</h2>
-          <p>Vyberte existující článek ze seznamu nebo vytvořte nový.</p>
+          <h2><FormattedMessage id="preview.title" /></h2>
+          <p><FormattedMessage id="preview.selectArticle" /> <FormattedMessage id="preview.createNew" /></p>
         </div>
       </div>
     );
@@ -48,13 +79,13 @@ const Preview = ({ article, formData, onDelete }) => {
   return (
     <div className="preview">
       <div className="preview__header">
-        <h2 className="preview__title">Náhled</h2>
+        <h2 className="preview__title"><FormattedMessage id="preview.title" /></h2>
         {article && (
           <button
             className="preview__delete-button"
             onClick={() => onDelete && onDelete(article.id)}
           >
-            Smazat článek
+            <FormattedMessage id="preview.delete" />
           </button>
         )}
       </div>
@@ -64,7 +95,7 @@ const Preview = ({ article, formData, onDelete }) => {
           {/* Article header */}
           <header className="preview__article-header">
             <h1 className="preview__article-title">
-              {data.title}
+              {localizedData?.title}
             </h1>
             {data.date && (
               <time className="preview__article-date">
@@ -72,7 +103,7 @@ const Preview = ({ article, formData, onDelete }) => {
               </time>
             )}
             <p className="preview__article-description">
-              {data.description}
+              {localizedData?.description}
             </p>
 
             {/* Metadata */}
@@ -84,15 +115,15 @@ const Preview = ({ article, formData, onDelete }) => {
               )}
               {data.category && (
                 <span className="preview__category">
-                  📁 {data.category}
+                  📁 {localizedData?.category}
                 </span>
               )}
             </div>
 
             {/* Tags */}
-            {data.tags && data.tags.length > 0 && (
+            {localizedData?.tags && localizedData.tags.length > 0 && (
               <div className="preview__tags">
-                {data.tags.map((tag, index) => (
+                {localizedData.tags.map((tag, index) => (
                   <span key={index} className="preview__tag">
                     #{tag}
                   </span>
@@ -105,7 +136,7 @@ const Preview = ({ article, formData, onDelete }) => {
           <div className="preview__article-content">
             <div
               dangerouslySetInnerHTML={{
-                __html: formatMarkdown(data.markdown)
+                __html: formatMarkdown(localizedData?.markdown)
               }}
             />
           </div>

@@ -22,10 +22,18 @@
 .header__logo {
   text-decoration: none;
   transition: opacity 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
 }
 
 .header__logo:hover {
   opacity: 0.8;
+}
+
+.header__logo-image {
+  height: 28px;
+  width: auto;
 }
 
 .header__title {
@@ -75,14 +83,18 @@
 
 /* Mobile styles */
 @media (max-width: 767px) {
+  .header__logo-image {
+    height: 22px;
+  }
+
   .header__title {
     font-size: 1.25rem;
   }
-  
+
   .header__nav {
     gap: var(--spacing-md);
   }
-  
+
   .header__nav-link {
     font-size: var(--font-size-small);
     padding: var(--spacing-xs);
@@ -95,7 +107,11 @@
     padding: var(--spacing-lg) 0;
     min-height: 80px;
   }
-  
+
+  .header__logo-image {
+    height: 32px;
+  }
+
   .header__title {
     font-size: 1.75rem;
   }

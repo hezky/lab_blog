@@ -65,6 +65,24 @@ def normalize_article_data(article_data):
 
     return normalized
 
+def denormalize_article_data(article_data):
+    """Transform article data from underscore notation back to dot notation for storage"""
+    denormalized = article_data.copy()
+
+    # Map underscore notation back to dot notation
+    if "title_en" in denormalized:
+        denormalized["title.en"] = denormalized.pop("title_en")
+    if "description_en" in denormalized:
+        denormalized["description.en"] = denormalized.pop("description_en")
+    if "tags_en" in denormalized:
+        denormalized["tags.en"] = denormalized.pop("tags_en")
+    if "category_en" in denormalized:
+        denormalized["category.en"] = denormalized.pop("category_en")
+    if "markdown_en" in denormalized:
+        denormalized["markdown.en"] = denormalized.pop("markdown_en")
+
+    return denormalized
+
 @router.get("/sync", summary="Synchronize data from mini-blog")
 async def sync_data():
     """Synchronize articles from mini-blog to admin-blog"""
@@ -120,13 +138,16 @@ async def create_article(article_data: ArticleCreate):
         article_id = generate_article_id()
         filename = f"articles/{article_id}.json"
 
-        # Create article object
-        article = Article(
-            id=article_id,
-            date=get_current_date(),
-            filename=filename,
-            **article_data.dict()
-        )
+        # Create article object with denormalized data for storage
+        article_data_dict = article_data.dict()
+        article_data_dict.update({
+            "id": article_id,
+            "date": get_current_date(),
+            "filename": filename
+        })
+
+        # Transform underscore notation back to dot notation for storage
+        denormalized_data = denormalize_article_data(article_data_dict)
 
         # Ensure articles directory exists
         articles_dir = os.path.join(ADMIN_DATA_PATH, "articles")
@@ -135,7 +156,10 @@ async def create_article(article_data: ArticleCreate):
         # Save individual article file
         article_file = os.path.join(ADMIN_DATA_PATH, "articles", f"{article_id}.json")
         with open(article_file, "w", encoding="utf-8") as f:
-            json.dump(article.dict(), f, ensure_ascii=False, indent=2)
+            json.dump(denormalized_data, f, ensure_ascii=False, indent=2)
+
+        # Create normalized article object for response
+        article = Article(**normalize_article_data(denormalized_data))
 
         # Update articles.json
         await update_articles_index()
@@ -158,7 +182,9 @@ async def update_article(article_id: str, article_data: ArticleUpdate):
 
         # Update with new data
         update_data = article_data.dict(exclude_unset=True)
-        for key, value in update_data.items():
+        # Transform underscore notation back to dot notation for storage
+        denormalized_data = denormalize_article_data(update_data)
+        for key, value in denormalized_data.items():
             existing_data[key] = value
 
         # Save updated article

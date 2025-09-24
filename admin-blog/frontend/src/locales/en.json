@@ -1,0 +1,56 @@
+{
+  "app.title": "Admin Blog",
+
+  "menu.newArticle": "New Article",
+  "menu.syncData": "Sync Data",
+  "menu.articles": "Articles",
+  "menu.noArticles": "No articles available",
+  "menu.loading": "Loading...",
+
+  "edit.title": "Edit Article",
+  "edit.newTitle": "New Article",
+  "edit.save": "Save",
+  "edit.cancel": "Cancel",
+  "edit.titleCs": "Title (CS)",
+  "edit.titleEn": "Title (EN)",
+  "edit.descriptionCs": "Description (CS)",
+  "edit.descriptionEn": "Description (EN)",
+  "edit.tagsCs": "Tags (CS) - comma separated",
+  "edit.tagsEn": "Tags (EN) - comma separated",
+  "edit.categoryCs": "Category (CS)",
+  "edit.categoryEn": "Category (EN)",
+  "edit.markdownCs": "Markdown Content (CS)",
+  "edit.markdownEn": "Markdown Content (EN)",
+  "edit.titleCsPlaceholder": "Article title in Czech",
+  "edit.titleEnPlaceholder": "Article title in English",
+  "edit.descriptionCsPlaceholder": "Brief description in Czech",
+  "edit.descriptionEnPlaceholder": "Brief description in English",
+  "edit.tagsCsPlaceholder": "e.g: React, JavaScript, frontend",
+  "edit.tagsEnPlaceholder": "e.g: React, JavaScript, frontend",
+  "edit.categoryCsPlaceholder": "e.g: tutorial, technology",
+  "edit.categoryEnPlaceholder": "e.g: tutorial, technology",
+  "edit.markdownCsPlaceholder": "# Article Title\\n\\nYour content here...",
+  "edit.markdownEnPlaceholder": "# Article Title\\n\\nYour content here...",
+
+  "preview.title": "Article Preview",
+  "preview.edit": "Edit",
+  "preview.delete": "Delete",
+  "preview.selectArticle": "Select an article from the list to see preview.",
+  "preview.createNew": "Create a new article to start editing.",
+
+  "error.loadFailed": "Failed to load articles. Try synchronizing data.",
+  "error.syncFailed": "Synchronization failed. Check if backend server is running.",
+  "error.articleLoadFailed": "Failed to load article.",
+  "error.saveFailed": "Failed to save article. Check entered data.",
+  "error.deleteFailed": "Failed to delete article.",
+  "error.close": "Close",
+
+  "success.syncComplete": "Data synchronized successfully!",
+  "success.articleSaved": "Article saved successfully!",
+  "success.articleDeleted": "Article deleted successfully!",
+
+  "confirm.deleteArticle": "Do you really want to delete this article? This action is irreversible.",
+
+  "placeholder.editForm": "Select an article from the list or create a new one for editing.",
+  "placeholder.editFormTitle": "Edit Form"
+}

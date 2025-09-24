@@ -148,8 +148,8 @@
   }
 
   .app__column--edit {
-    flex: 0 0 400px;
-    max-width: 400px;
+    flex: 1;
+    min-width: 0;
   }
 
   .app__column--preview {
@@ -165,8 +165,13 @@
   }
 
   .app__column--edit {
-    flex: 0 0 450px;
-    max-width: 450px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .app__column--preview {
+    flex: 1;
+    min-width: 0;
   }
 }
 

@@ -1,8 +1,9 @@
 // admin-blog/frontend/src/components/EditForm/EditForm.jsx
-// Form component for editing article content
+// Form component for editing article content with internationalization
 // Does NOT handle image uploads or rich text editing
 
 import React, { useState, useEffect } from 'react';
+import { FormattedMessage } from 'react-intl';
 import './EditForm.css';
 
 const EditForm = ({ article, onSave, onCancel, isLoading }) => {
@@ -119,7 +120,7 @@ const EditForm = ({ article, onSave, onCancel, isLoading }) => {
           </div>
 
           <div className="edit-form__field">
-            <label className="edit-form__label">Popis *</label>
+            <label className="edit-form__label"><FormattedMessage id="edit.descriptionCs" /> *</label>
             <textarea
               className="edit-form__textarea edit-form__textarea--small"
               value={formData.description}
@@ -152,7 +153,7 @@ const EditForm = ({ article, onSave, onCancel, isLoading }) => {
           </div>
 
           <div className="edit-form__field">
-            <label className="edit-form__label">Kategorie</label>
+            <label className="edit-form__label"><FormattedMessage id="edit.categoryCs" /></label>
             <input
               type="text"
               className="edit-form__input"
@@ -244,14 +245,14 @@ const EditForm = ({ article, onSave, onCancel, isLoading }) => {
             onClick={onCancel}
             disabled={isLoading}
           >
-            Zrušit
+            <FormattedMessage id="edit.cancel" />
           </button>
           <button
             type="submit"
             className="edit-form__button edit-form__button--primary"
             disabled={isLoading}
           >
-            {isLoading ? 'Ukládám...' : 'Uložit'}
+            {isLoading ? <FormattedMessage id="menu.loading" /> : <FormattedMessage id="edit.save" />}
           </button>
         </div>
       </form>

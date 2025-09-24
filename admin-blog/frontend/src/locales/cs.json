@@ -1,0 +1,56 @@
+{
+  "app.title": "Admin Blog",
+
+  "menu.newArticle": "Nový článek",
+  "menu.syncData": "Synchronizovat data",
+  "menu.articles": "Články",
+  "menu.noArticles": "Žádné články k dispozici",
+  "menu.loading": "Načítání...",
+
+  "edit.title": "Editovat článek",
+  "edit.newTitle": "Nový článek",
+  "edit.save": "Uložit",
+  "edit.cancel": "Zrušit",
+  "edit.titleCs": "Název (CS)",
+  "edit.titleEn": "Název (EN)",
+  "edit.descriptionCs": "Popis (CS)",
+  "edit.descriptionEn": "Popis (EN)",
+  "edit.tagsCs": "Štítky (CS) - oddělené čárkami",
+  "edit.tagsEn": "Štítky (EN) - oddělené čárkami",
+  "edit.categoryCs": "Kategorie (CS)",
+  "edit.categoryEn": "Kategorie (EN)",
+  "edit.markdownCs": "Markdown obsah (CS)",
+  "edit.markdownEn": "Markdown obsah (EN)",
+  "edit.titleCsPlaceholder": "Název článku v češtině",
+  "edit.titleEnPlaceholder": "Název článku v angličtině",
+  "edit.descriptionCsPlaceholder": "Stručný popis v češtině",
+  "edit.descriptionEnPlaceholder": "Stručný popis v angličtině",
+  "edit.tagsCsPlaceholder": "např: React, JavaScript, frontend",
+  "edit.tagsEnPlaceholder": "e.g: React, JavaScript, frontend",
+  "edit.categoryCsPlaceholder": "např: tutorial, technologie",
+  "edit.categoryEnPlaceholder": "e.g: tutorial, technology",
+  "edit.markdownCsPlaceholder": "# Nadpis článku\\n\\nVáš obsah zde...",
+  "edit.markdownEnPlaceholder": "# Article Title\\n\\nYour content here...",
+
+  "preview.title": "Náhled článku",
+  "preview.edit": "Editovat",
+  "preview.delete": "Smazat",
+  "preview.selectArticle": "Vyberte článek ze seznamu pro zobrazení náhledu.",
+  "preview.createNew": "Vytvořte nový článek pro začátek editace.",
+
+  "error.loadFailed": "Nepodařilo se načíst články. Zkuste synchronizovat data.",
+  "error.syncFailed": "Synchronizace se nezdařila. Zkontrolujte, zda běží backend server.",
+  "error.articleLoadFailed": "Nepodařilo se načíst článek.",
+  "error.saveFailed": "Nepodařilo se uložit článek. Zkontrolujte zadané údaje.",
+  "error.deleteFailed": "Nepodařilo se smazat článek.",
+  "error.close": "Zavřít",
+
+  "success.syncComplete": "Data byla úspěšně synchronizována!",
+  "success.articleSaved": "Článek byl úspěšně uložen!",
+  "success.articleDeleted": "Článek byl úspěšně smazán!",
+
+  "confirm.deleteArticle": "Opravdu chcete smazat tento článek? Tato akce je nevratná.",
+
+  "placeholder.editForm": "Vyberte článek ze seznamu nebo vytvořte nový pro editaci.",
+  "placeholder.editFormTitle": "Editační formulář"
+}

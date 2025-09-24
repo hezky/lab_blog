@@ -1,9 +1,12 @@
 // admin-blog/frontend/src/App.jsx
-// Main application component with 3-column layout
+// Main application component with 3-column layout and internationalization
 // Does NOT handle routing or authentication
 
 import React, { useState, useEffect } from 'react';
+import { IntlProvider, FormattedMessage } from 'react-intl';
 import axios from 'axios';
+import messagesEn from './locales/en.json';
+import messagesCs from './locales/cs.json';
 import Header from './components/Header/Header';
 import Footer from './components/Footer/Footer';
 import Menu from './components/Menu/Menu';
@@ -14,7 +17,15 @@ import './App.css';
 
 const API_BASE = '/api';
 
+const messages = {
+  en: messagesEn,
+  cs: messagesCs
+};
+
 const App = () => {
+  const [locale, setLocale] = useState(() => {
+    return localStorage.getItem('selectedLanguage') || 'en';
+  });
   const [articles, setArticles] = useState([]);
   const [selectedArticle, setSelectedArticle] = useState(null);
   const [isEditing, setIsEditing] = useState(false);
@@ -28,6 +39,22 @@ const App = () => {
     loadArticles();
   }, []);
 
+  // Listen for language changes
+  useEffect(() => {
+    const handleStorageChange = () => {
+      const newLocale = localStorage.getItem('selectedLanguage') || 'en';
+      setLocale(newLocale);
+    };
+
+    window.addEventListener('storage', handleStorageChange);
+    window.addEventListener('languageChange', handleStorageChange);
+
+    return () => {
+      window.removeEventListener('storage', handleStorageChange);
+      window.removeEventListener('languageChange', handleStorageChange);
+    };
+  }, []);
+
   const loadArticles = async () => {
     try {
       setIsLoading(true);
@@ -35,7 +62,7 @@ const App = () => {
       const response = await axios.get(`${API_BASE}/articles/`);
       setArticles(response.data);
     } catch (err) {
-      setError('Nepodařilo se načíst články. Zkuste synchronizovat data.');
+      setError('error.loadFailed');
       console.error('Failed to load articles:', err);
     } finally {
       setIsLoading(false);
@@ -48,11 +75,11 @@ const App = () => {
       setError(null);
       await axios.get(`${API_BASE}/articles/sync`);
       await loadArticles();
-      alert('Data byla úspěšně synchronizována!');
+      alert(messages[locale]['success.syncComplete']);
     } catch (err) {
-      setError('Synchronizace se nezdařila. Zkontrolujte, zda běží backend server.');
+      setError('error.syncFailed');
       console.error('Sync failed:', err);
-      alert('Synchronizace se nezdařila. Zkontrolujte, zda běží backend server.');
+      alert(messages[locale]['error.syncFailed']);
     } finally {
       setIsLoading(false);
     }
@@ -68,7 +95,7 @@ const App = () => {
       setFormData(response.data);
       setCurrentColumn('edit');
     } catch (err) {
-      setError('Nepodařilo se načíst článek.');
+      setError('error.articleLoadFailed');
       console.error('Failed to load article:', err);
     }
   };
@@ -84,6 +111,8 @@ const App = () => {
     try {
       setIsLoading(true);
       setError(null);
+
+      console.log('handleSave - articleData being sent:', articleData);
 
       let savedArticle;
       if (selectedArticle) {
@@ -101,15 +130,14 @@ const App = () => {
 
       // Update selected article and show preview
       setSelectedArticle(savedArticle);
-      setIsEditing(false);
       setFormData(savedArticle);
       setCurrentColumn('preview');
 
-      alert('Článek byl úspěšně uložen!');
+      alert(messages[locale]['success.articleSaved']);
     } catch (err) {
-      setError('Nepodařilo se uložit článek.');
+      setError('error.saveFailed');
       console.error('Failed to save article:', err);
-      alert('Nepodařilo se uložit článek. Zkontrolujte zadané údaje.');
+      alert(messages[locale]['error.saveFailed']);
     } finally {
       setIsLoading(false);
     }
@@ -129,7 +157,7 @@ const App = () => {
   };
 
   const handleDelete = async (articleId) => {
-    if (!confirm('Opravdu chcete smazat tento článek? Tato akce je nevratná.')) {
+    if (!confirm(messages[locale]['confirm.deleteArticle'])) {
       return;
     }
 
@@ -148,11 +176,11 @@ const App = () => {
       setFormData(null);
       setCurrentColumn('menu');
 
-      alert('Článek byl úspěšně smazán!');
+      alert(messages[locale]['success.articleDeleted']);
     } catch (err) {
-      setError('Nepodařilo se smazat článek.');
+      setError('error.deleteFailed');
       console.error('Failed to delete article:', err);
-      alert('Nepodařilo se smazat článek.');
+      alert(messages[locale]['error.deleteFailed']);
     } finally {
       setIsLoading(false);
     }
@@ -163,15 +191,18 @@ const App = () => {
   };
 
   return (
-    <div className="app">
-      <StyleSwitcher />
-      <Header />
+    <IntlProvider locale={locale} messages={messages[locale]}>
+      <div className="app">
+        <StyleSwitcher />
+        <Header />
 
       {error && (
         <div className="app__error">
           <div className="container">
-            <p>{error}</p>
-            <button onClick={() => setError(null)}>Zavřít</button>
+            <p><FormattedMessage id={error} /></p>
+            <button onClick={() => setError(null)}>
+              <FormattedMessage id="error.close" />
+            </button>
           </div>
         </div>
       )}
@@ -184,21 +215,21 @@ const App = () => {
               className={`app__column-button ${currentColumn === 'menu' ? 'app__column-button--active' : ''}`}
               onClick={() => showColumn('menu')}
             >
-              Menu
+              <FormattedMessage id="menu.articles" />
             </button>
             <button
               className={`app__column-button ${currentColumn === 'edit' ? 'app__column-button--active' : ''}`}
               onClick={() => showColumn('edit')}
               disabled={!isEditing}
             >
-              Editace
+              {selectedArticle ? <FormattedMessage id="edit.title" /> : <FormattedMessage id="edit.newTitle" />}
             </button>
             <button
               className={`app__column-button ${currentColumn === 'preview' ? 'app__column-button--active' : ''}`}
               onClick={() => showColumn('preview')}
               disabled={!selectedArticle && !formData}
             >
-              Náhled
+              <FormattedMessage id="preview.title" />
             </button>
           </div>
 
@@ -227,8 +258,8 @@ const App = () => {
                 />
               ) : (
                 <div className="app__column-placeholder">
-                  <h2>Editační formulář</h2>
-                  <p>Vyberte článek ze seznamu nebo vytvořte nový pro editaci.</p>
+                  <h2><FormattedMessage id="placeholder.editFormTitle" /></h2>
+                  <p><FormattedMessage id="placeholder.editForm" /></p>
                 </div>
               )}
             </div>
@@ -246,7 +277,8 @@ const App = () => {
       </main>
 
       <Footer />
-    </div>
+      </div>
+    </IntlProvider>
   );
 };
 
