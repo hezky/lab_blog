@@ -27,6 +27,15 @@ const ArticleView = ({ fetchArticle }) => {
   const [article, setArticle] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [categories, setCategories] = useState([]);
+
+  // Load categories
+  useEffect(() => {
+    fetch('/data/categories.json')
+      .then(res => res.json())
+      .then(data => setCategories(data))
+      .catch(err => console.error('Failed to load categories:', err));
+  }, []);
 
   useEffect(() => {
     const loadArticle = async () => {
@@ -80,6 +89,11 @@ const ArticleView = ({ fetchArticle }) => {
     });
   };
 
+  // Get category details by code
+  const getCategoryByCode = (code) => {
+    return categories.find(cat => cat.code === code);
+  };
+
   if (loading) {
     return (
       <div className="article-view article-view--loading">
@@ -110,6 +124,8 @@ const ArticleView = ({ fetchArticle }) => {
     return null;
   }
 
+  const category = article.category ? getCategoryByCode(article.category) : null;
+
   return (
     <article className="article-view">
       <header className="article-view__header">
@@ -121,11 +137,25 @@ const ArticleView = ({ fetchArticle }) => {
           {formatDate(article.date)}
         </time>
       </header>
-      
-      <div 
+
+      <div
         className="article-view__content"
         dangerouslySetInnerHTML={{ __html: article.htmlContent }}
       />
+
+      <footer className="article-view__footer">
+        <div
+          className="article-view__category-badge"
+          style={{
+            backgroundColor: category ? category.colors.background : '#9E9E9E',
+            color: category ? category.colors.text : '#FFFFFF',
+            borderColor: category ? category.colors.border : '#9E9E9E'
+          }}
+          title={category ? (category.label[intl.locale] || category.label.cs) : 'Bez kategorie'}
+        >
+          {category ? category.code : '?'}
+        </div>
+      </footer>
     </article>
   );
 };

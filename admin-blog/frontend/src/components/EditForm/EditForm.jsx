@@ -3,10 +3,12 @@
 // Does NOT handle image uploads or rich text editing
 
 import React, { useState, useEffect } from 'react';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import './EditForm.css';
 
 const EditForm = ({ article, onSave, onCancel, isLoading }) => {
+  const intl = useIntl();
+  const [categories, setCategories] = useState([]);
   const [formData, setFormData] = useState({
     title: '',
     title_en: '',
@@ -17,12 +19,19 @@ const EditForm = ({ article, onSave, onCancel, isLoading }) => {
     tags: [],
     tags_en: [],
     category: '',
-    category_en: '',
     metadata: {}
   });
 
   const [tagsInput, setTagsInput] = useState('');
   const [tagsEnInput, setTagsEnInput] = useState('');
+
+  // Load categories
+  useEffect(() => {
+    fetch('/data/categories.json')
+      .then(res => res.json())
+      .then(data => setCategories(data))
+      .catch(err => console.error('Failed to load categories:', err));
+  }, []);
 
   useEffect(() => {
     if (article) {
@@ -36,7 +45,6 @@ const EditForm = ({ article, onSave, onCancel, isLoading }) => {
         tags: article.tags || [],
         tags_en: article['tags.en'] || article.tags_en || [],
         category: article.category || '',
-        category_en: article['category.en'] || article.category_en || '',
         metadata: article.metadata || {}
       });
       setTagsInput((article.tags || []).join(', '));
@@ -53,7 +61,6 @@ const EditForm = ({ article, onSave, onCancel, isLoading }) => {
         tags: [],
         tags_en: [],
         category: '',
-        category_en: '',
         metadata: { readingTime: '5 min' }
       });
       setTagsInput('');
@@ -154,13 +161,18 @@ const EditForm = ({ article, onSave, onCancel, isLoading }) => {
 
           <div className="edit-form__field">
             <label className="edit-form__label"><FormattedMessage id="edit.categoryCs" /></label>
-            <input
-              type="text"
+            <select
               className="edit-form__input"
               value={formData.category}
               onChange={(e) => handleInputChange('category', e.target.value)}
-              placeholder="tutorial, technologie"
-            />
+            >
+              <option value="">-- Vyberte kategorii --</option>
+              {categories.map(cat => (
+                <option key={cat.code} value={cat.code}>
+                  {cat.label[intl.locale] || cat.label.cs}
+                </option>
+              ))}
+            </select>
           </div>
         </div>
 
@@ -208,17 +220,6 @@ const EditForm = ({ article, onSave, onCancel, isLoading }) => {
               placeholder="React, JavaScript, Frontend"
             />
           </div>
-
-          <div className="edit-form__field">
-            <label className="edit-form__label">Category</label>
-            <input
-              type="text"
-              className="edit-form__input"
-              value={formData.category_en}
-              onChange={(e) => handleInputChange('category_en', e.target.value)}
-              placeholder="tutorial, technology"
-            />
-          </div>
         </div>
 
         {/* Metadata */}
@@ -233,6 +234,17 @@ const EditForm = ({ article, onSave, onCancel, isLoading }) => {
               value={formData.metadata.readingTime || ''}
               onChange={(e) => handleMetadataChange('readingTime', e.target.value)}
               placeholder="5 min"
+            />
+          </div>
+
+          <div className="edit-form__field">
+            <label className="edit-form__label">Repozitář</label>
+            <input
+              type="text"
+              className="edit-form__input"
+              value={formData.metadata.repo || ''}
+              onChange={(e) => handleMetadataChange('repo', e.target.value)}
+              placeholder="https://github.com/user/repository"
             />
           </div>
         </div>

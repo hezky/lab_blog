@@ -1,64 +1,81 @@
 [
   {
+    "id": "article-1758915461515",
+    "title": "Pomíjivost",
+    "date": "2025-09-26",
+    "filename": "articles/article-1758915461515.json",
+    "description": "Pomíjivost z pohledu tibetského buddhismu linie Karma Kagju",
+    "tags": [
+      "budhismus"
+    ],
+    "category": "BU",
+    "metadata": {
+      "readingTime": "20 min"
+    },
+    "title.en": "Transience",
+    "description.en": "Transience from the perspective of Tibetan Buddhism of the Karma Kagyu lineage",
+    "tags.en": [
+      "buddhismus"
+    ],
+    "category.en": "buddhismus"
+  },
+  {
+    "id": "article-1758728557231",
+    "title": "XML Viewer SPA",
+    "date": "2025-09-24",
+    "filename": "articles/article-1758728557231.json",
+    "description": "Moderní přístup k zobrazování XML dat v React aplikacích",
+    "tags": [
+      "React",
+      "Javascript",
+      "Frontend"
+    ],
+    "category": "IT",
+    "metadata": {
+      "readingTime": "5 min",
+      "repo": "xml-viewer-app"
+    },
+    "title.en": "XML Viewer SPA",
+    "description.en": "Modern Approach to Displaying XML Data in React Applications",
+    "tags.en": [
+      "React",
+      "Javascript",
+      "Frontend"
+    ],
+    "category.en": "tutorial, technology"
+  },
+  {
     "id": "article-1758142547398",
     "title": "Matrix Binary Screensaver",
-    "title.en": "Matrix Binary Screensaver",
     "date": "2025-09-17",
     "filename": "articles/article-1758142547398.json",
     "description": "Cesta od ikonického efektu k moderní webové implementaci.",
+    "tags": [
+      "React",
+      "Javascript",
+      "Frontend"
+    ],
+    "category": "IT",
+    "metadata": {
+      "author": "David Hezky",
+      "readingTime": "10 min",
+      "repo": "matrix-saver"
+    },
+    "title.en": "Matrix Binary Screensaver",
     "description.en": "Journey from Iconic Effect to Modern Web Implementation.",
-    "tags": [
-      "React",
-      "Javascript",
-      "Frontend"
-    ],
     "tags.en": [
       "React",
       "Javascript",
       "Frontend"
     ],
-    "category": "tutorial, technologie",
-    "category.en": "tutorial, technology",
-    "metadata": {
-      "readingTime": "10 min"
-    }
-  },
-  {
-    "id": "article-1757879304405",
-    "title": "Mini Blog Platform",
-    "title.en": "Mini Blog Platform",
-    "date": "2025-09-14",
-    "filename": "articles/article-1757879304405.json",
-    "description": "Moderní řešení pro publikování článků v React ekosystému.",
-    "description.en": "A Modern Solution for Article Publishing in the React Ecosystem.",
-    "tags": [
-      "React",
-      "Vite",
-      "GitHub Pages",
-      "SPA",
-      "Blog"
-    ],
-    "tags.en": [
-      "React",
-      "Vite",
-      "GitHub Pages",
-      "SPA",
-      "Blog"
-    ],
-    "category": "tutorial, technologie, Web",
-    "category.en": "tutorial, technology, Web",
-    "metadata": {
-      "readingTime": "15 min"
-    }
+    "category.en": "tutorial, technology"
   },
   {
     "id": "article-1757854696834",
     "title": "Universal Process Manager",
-    "title.en": "Universal Process Manager",
     "date": "2025-09-14",
     "filename": "articles/article-1757854696834.json",
     "description": "Robustní systém pro správu procesů s automatickým restartováním, monitoringem zdraví a čistým oddělením od spravovaných aplikací.",
-    "description.en": "A robust, production-ready process management system with automatic restarts, health monitoring, and clean separation from managed applications.",
     "tags": [
       "process-manager",
       "python",
@@ -67,6 +84,13 @@
       "monitoring",
       "zdravi-aplikaci"
     ],
+    "category": "IT",
+    "metadata": {
+      "author": "Mini Blog Team",
+      "readingTime": "15 min"
+    },
+    "title.en": "Universal Process Manager",
+    "description.en": "A robust, production-ready process management system with automatic restarts, health monitoring, and clean separation from managed applications.",
     "tags.en": [
       "process-manager",
       "python",
@@ -75,11 +99,36 @@
       "monitoring",
       "health-checks"
     ],
-    "category": "tutorial, technologie",
-    "category.en": "tutorial, technology",
+    "category.en": "tutorial, technology"
+  },
+  {
+    "id": "article-1757879304405",
+    "title": "Mini Blog Platform",
+    "date": "2025-09-14",
+    "filename": "articles/article-1757879304405.json",
+    "description": "Moderní řešení pro publikování článků v React ekosystému.",
+    "tags": [
+      "React",
+      "Vite",
+      "GitHub Pages",
+      "SPA",
+      "Blog"
+    ],
+    "category": "IT",
     "metadata": {
+      "author": "David Hezky",
       "readingTime": "15 min"
-    }
+    },
+    "title.en": "Mini Blog Platform",
+    "description.en": "A Modern Solution for Article Publishing in the React Ecosystem.",
+    "tags.en": [
+      "React",
+      "Vite",
+      "GitHub Pages",
+      "SPA",
+      "Blog"
+    ],
+    "category.en": "tutorial, technology, Web, SPA"
   },
   {
     "id": "article-1753387272610",
@@ -92,11 +141,15 @@
       "Javascript",
       "frontend"
     ],
-    "category": "framework",
+    "category": "IT",
     "metadata": {
-      "readingTime": "7 min"
+      "author": "David Hezky",
+      "readingTime": "7 min",
+      "repo": "dnd-kit-index-problem"
     },
     "title.en": "@dnd-kit: Problem with indexes as IDs",
-    "description.en": "Using array indices as identifiers in the @dnd-kit library can lead to serious drag and drop errors, loss of internal component state, incorrect animations, and performance issues. This article explains why stable IDs are crucial for proper drag & drop logic, how @dnd-kit works with identifiers, and provides proper techniques for generating and managing IDs. Suitable for all React developers who want to create robust and error-free user interfaces."
+    "description.en": "Using array indices as identifiers in the @dnd-kit library can lead to serious drag and drop errors, loss of internal component state, incorrect animations, and performance issues. This article explains why stable IDs are crucial for proper drag & drop logic, how @dnd-kit works with identifiers, and provides proper techniques for generating and managing IDs. Suitable for all React developers who want to create robust and error-free user interfaces.",
+    "tags.en": [],
+    "category.en": ""
   }
 ]
