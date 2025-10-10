@@ -16,7 +16,6 @@ import './App.css';
 // Lazy load pages for better performance
 const HomePage = lazy(() => import('./pages/HomePage/HomePage'));
 const ArticlePage = lazy(() => import('./pages/ArticlePage/ArticlePage'));
-const AdminPage = lazy(() => import('./pages/AdminPage/AdminPage'));
 
 // Loading component
 const PageLoader = () => {
@@ -82,7 +81,6 @@ function App() {
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/post/:slug" element={<ArticlePage />} />
-              <Route path="/admin" element={<AdminPage />} />
             </Routes>
           </Suspense>
         </main>

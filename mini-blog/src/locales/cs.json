@@ -20,41 +20,7 @@
   "error.loadFailed": "Nepodařilo se načíst článek",
   "error.noArticles": "Žádné články k dispozici",
   "error.tryAgain": "Zkusit znovu",
-  
+
   "language.switchTo": "Přepnout do angličtiny",
-  "language.current": "CZ",
-  
-  "adminPage.title": "Admin Panel - Přidat nový článek",
-  "adminPage.backToHome": "Zpět na hlavní stránku",
-  "adminPage.basicInfo": "Základní informace",
-  "adminPage.description": "Popis",
-  "adminPage.tagsAndCategories": "Štítky a kategorie",
-  "adminPage.content": "Obsah",
-  "adminPage.metadata": "Metadata",
-  
-  "adminForm.titleCs": "Název (CS)",
-  "adminForm.titleEn": "Název (EN)",
-  "adminForm.descriptionCs": "Popis (CS)",
-  "adminForm.descriptionEn": "Popis (EN)",
-  "adminForm.tagsCs": "Štítky (CS) - oddělené čárkami",
-  "adminForm.tagsEn": "Štítky (EN) - oddělené čárkami",
-  "adminForm.tagsCsPlaceholder": "např: React, JavaScript, frontend",
-  "adminForm.tagsEnPlaceholder": "e.g: React, JavaScript, frontend",
-  "adminForm.categoryCs": "Kategorie (CS)",
-  "adminForm.categoryEn": "Kategorie (EN)",
-  "adminForm.categoryCsPlaceholder": "např: tutorial, technologie",
-  "adminForm.categoryEnPlaceholder": "e.g: tutorial, technology",
-  "adminForm.markdownCs": "Markdown obsah (CS)",
-  "adminForm.markdownEn": "Markdown obsah (EN)",
-  "adminForm.markdownCsPlaceholder": "# Nadpis článku\n\nVáš obsah zde...",
-  "adminForm.markdownEnPlaceholder": "# Article Title\n\nYour content here...",
-  "adminForm.author": "Autor",
-  "adminForm.authorPlaceholder": "Mini Blog Team",
-  "adminForm.readingTime": "Doba čtení",
-  "adminForm.readingTimePlaceholder": "5 min",
-  "adminForm.cancel": "Zrušit",
-  "adminForm.export": "Exportovat soubory",
-  "adminForm.exportSuccess": "Soubory byly úspěšně exportovány!",
-  "adminForm.exportError": "Chyba při exportu souborů!",
-  "adminForm.required": "*"
+  "language.current": "CZ"
 }
