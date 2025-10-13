@@ -49,16 +49,29 @@ const ArticleCard = ({ article }) => {
   const repoUrl = getRepoUrl(article.metadata?.repo);
   const category = article.category ? getCategoryByCode(article.category) : null;
 
+  // Get title and description based on current locale
+  const getTitle = () => {
+    return intl.locale === 'en'
+      ? (article['title.en'] || article.title)
+      : article.title;
+  };
+
+  const getDescription = () => {
+    return intl.locale === 'en'
+      ? (article['description.en'] || article.description)
+      : article.description;
+  };
+
   return (
     <article className="article-card">
       <Link to={`/post/${article.id}`} className="article-card__link">
         <div className="article-card__content">
-          <h2 className="article-card__title">{article.title}</h2>
+          <h2 className="article-card__title">{getTitle()}</h2>
           <time className="article-card__date" dateTime={article.date}>
             {formatDate(article.date)}
           </time>
-          {article.description && (
-            <p className="article-card__excerpt">{article.description}</p>
+          {getDescription() && (
+            <p className="article-card__excerpt">{getDescription()}</p>
           )}
         </div>
       </Link>

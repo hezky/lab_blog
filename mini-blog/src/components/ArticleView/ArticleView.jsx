@@ -27,33 +27,29 @@ const ArticleView = ({ fetchArticle }) => {
   const [article, setArticle] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [categories, setCategories] = useState([]);
-
-  // Load categories
-  useEffect(() => {
-    fetch('/data/categories.json')
-      .then(res => res.json())
-      .then(data => setCategories(data))
-      .catch(err => console.error('Failed to load categories:', err));
-  }, []);
 
   useEffect(() => {
     const loadArticle = async () => {
       setLoading(true);
       setError(null);
-      
+
       try {
         const data = await fetchArticle(slug);
-        
+
+        // Get markdown content based on current locale
+        const markdownContent = intl.locale === 'en'
+          ? (data['markdown.en'] || data.markdown || '')
+          : (data.markdown || '');
+
         // Process markdown to HTML with GFM support (tables, strikethrough, etc.)
         const processedContent = await remark()
           .use(remarkGfm)
           .use(html)
-          .process(data.markdown || '');
-        
+          .process(markdownContent);
+
         // Sanitize HTML
         const sanitizedContent = DOMPurify.sanitize(processedContent.toString());
-        
+
         setArticle({
           ...data,
           htmlContent: sanitizedContent
@@ -89,11 +85,6 @@ const ArticleView = ({ fetchArticle }) => {
     });
   };
 
-  // Get category details by code
-  const getCategoryByCode = (code) => {
-    return categories.find(cat => cat.code === code);
-  };
-
   if (loading) {
     return (
       <div className="article-view article-view--loading">
@@ -124,15 +115,20 @@ const ArticleView = ({ fetchArticle }) => {
     return null;
   }
 
-  const category = article.category ? getCategoryByCode(article.category) : null;
+  // Get title based on current locale
+  const getTitle = () => {
+    return intl.locale === 'en'
+      ? (article['title.en'] || article.title)
+      : article.title;
+  };
 
   return (
     <article className="article-view">
       <header className="article-view__header">
         <Link to="/" className="article-view__back-link">
-          ← Zpět na seznam článků
+          <FormattedMessage id="article.backToList" />
         </Link>
-        <h1 className="article-view__title">{article.title}</h1>
+        <h1 className="article-view__title">{getTitle()}</h1>
         <time className="article-view__date" dateTime={article.date}>
           {formatDate(article.date)}
         </time>
@@ -142,20 +138,6 @@ const ArticleView = ({ fetchArticle }) => {
         className="article-view__content"
         dangerouslySetInnerHTML={{ __html: article.htmlContent }}
       />
-
-      <footer className="article-view__footer">
-        <div
-          className="article-view__category-badge"
-          style={{
-            backgroundColor: category ? category.colors.background : '#9E9E9E',
-            color: category ? category.colors.text : '#FFFFFF',
-            borderColor: category ? category.colors.border : '#9E9E9E'
-          }}
-          title={category ? (category.label[intl.locale] || category.label.cs) : 'Bez kategorie'}
-        >
-          {category ? category.code : '?'}
-        </div>
-      </footer>
     </article>
   );
 };
