@@ -20,9 +20,6 @@ const Header = () => {
             </h1>
           </Link>
           <nav className="header__nav" aria-label="Hlavní navigace">
-            <Link to="/" className="header__nav-link header__nav-link--active">
-              <FormattedMessage id="nav.articles" />
-            </Link>
             <LanguageSwitcher />
           </nav>
         </div>
